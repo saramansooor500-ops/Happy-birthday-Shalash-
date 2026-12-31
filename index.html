@@ -27,19 +27,19 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.85;
-      padding: 20px 14px 90px;
+      padding: 20px 14px 96px;
     }
 
-    .wrap { max-width: 920px; margin: 0 auto; }
+    .wrap { max-width: 900px; margin: 0 auto; }
 
     .hero {
       background: var(--card);
       border: 2px solid var(--line);
       border-top: 8px solid var(--blue);
       border-radius: 24px;
-      padding: 32px 20px;
+      padding: 30px 20px;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
     }
 
@@ -55,43 +55,85 @@
       margin-bottom: 10px;
     }
 
-    h1 { color: var(--blue); font-size: clamp(1.5rem, 5vw, 2.5rem); font-weight: 900; margin-bottom: 10px; }
+    h1 { color: var(--blue); font-size: clamp(1.45rem, 5vw, 2.4rem); font-weight: 900; margin-bottom: 10px; }
     .hero p { color: var(--muted); max-width: 650px; margin: 0 auto; }
 
     .section-head {
       text-align: center;
       color: var(--blue-dark);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      margin: 34px 0 14px;
+      margin: 30px 0 12px;
     }
 
     .cake-card {
       background: var(--card);
       border: 2px solid var(--line);
       border-radius: 24px;
-      padding: 26px 18px;
+      padding: 24px 18px;
       text-align: center;
       box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
     }
 
-    .cake-btn-area { background: none; border: none; cursor: pointer; display: inline-block; margin: 8px 0; }
+    .cake-btn-area { background: none; border: none; cursor: pointer; display: inline-block; margin: 6px 0; }
     .flame { transform-origin: 80px 20px; animation: glow 0.4s ease-in-out infinite alternate; }
     .flame.off { opacity: 0; animation: none; }
     @keyframes glow { from { transform: scale(0.95); } to { transform: scale(1.08); } }
 
-    .cake-msg { color: var(--blue); font-weight: 700; margin: 8px 0 14px; min-height: 26px; }
+    .cake-msg { color: var(--blue); font-weight: 700; margin: 6px 0 14px; min-height: 26px; }
 
     .btn {
       background: var(--blue);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 11px 26px;
+      padding: 10px 24px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       cursor: pointer;
+    }
+
+    .btn.orange { background: var(--orange); }
+    .btn.ghost { background: #fff1c7; color: #7c5200; border: 1px solid var(--gold); }
+
+    /* عارض الرسائل خطوة بخطوة */
+    .story-box {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-right: 7px solid var(--orange);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
+    }
+
+    .story-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .story-author { font-weight: 900; color: var(--blue); font-size: 1.15rem; }
+    .story-counter {
+      background: #eef4fc;
+      color: var(--blue-dark);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .story-text { white-space: pre-line; font-size: 1.03rem; min-height: 110px; }
+
+    .story-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
     }
 
     .traits {
@@ -113,7 +155,7 @@
       cursor: pointer;
       font-weight: 800;
       color: var(--blue);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -132,7 +174,7 @@
       text-align: center;
       font-family: 'Amiri', serif;
       font-size: 1.28rem;
-      margin-top: 28px;
+      margin-top: 26px;
     }
 
     .letter h2 { font-family: 'Cairo', sans-serif; color: var(--orange); font-size: 1.25rem; margin-bottom: 8px; }
@@ -195,6 +237,19 @@
       <button type="button" class="btn" id="toggleCandleBtn">اطفي الشمعة 🕯️</button>
     </section>
 
+    <h2 class="section-head">اقرأ الرسائل واحدة واحدة</h2>
+    <section class="story-box">
+      <div class="story-top">
+        <span class="story-author" id="storyAuthor">Shaimaa</span>
+        <span class="story-counter" id="storyCounter">1 / 7</span>
+      </div>
+      <div class="story-text" id="storyText"></div>
+      <div class="story-controls">
+        <button type="button" class="btn ghost" id="prevMsgBtn">اللي قبلها</button>
+        <button type="button" class="btn orange" id="nextMsgBtn">اللي بعدها ←</button>
+      </div>
+    </section>
+
     <h2 class="section-head">كلامنا عنك</h2>
     <section class="traits">
       <details class="trait">
@@ -220,38 +275,130 @@
       <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
     </section>
 
-    <h2 class="section-head">مسدجات من القلب</h2>
-    <section class="msgs">
-      <article class="msg top">صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
+    <h2 class="section-head">كل المسدجات</h2>
+    <section class="msgs" id="allMsgs"></section>
+  </main>
+
+  <button type="button" class="party-btn" id="partyBtn">احتفل 🎊</button>
+
+  <script>
+    const messages = [
+      {
+        author: 'Shaimaa',
+        top: true,
+        text: `صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
 صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
 بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
 بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
 الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
-كل الدعم والتمنيات اللذيذة 💙<span class="who">Shaimaa</span></article>
-
-      <article class="msg">كل سنة وأنت طيب يا شلش
-من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍<span class="who">Nourhan Kholef</span></article>
-
-      <article class="msg">كل سنة وأنت طيب يا شلششششش
+كل الدعم والتمنيات اللذيذة 💙`
+      },
+      {
+        author: 'Nourhan Kholef',
+        text: `كل سنة وأنت طيب يا شلش
+من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍`
+      },
+      {
+        author: 'Rehab Morshedy',
+        text: `كل سنة وأنت طيب يا شلششششش
 وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
 اللي كمل الـ 22 بقى
 أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
 شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
 وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
-كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙<span class="who">Rehab Morshedy</span></article>
-
-      <article class="msg">ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉<span class="who">Mohamed Elgendy</span></article>
-
-      <article class="msg">شلشششش
+كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙`
+      },
+      {
+        author: 'Mohamed Elgendy',
+        text: `ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉`
+      },
+      {
+        author: 'Alaa Shaheen',
+        text: `شلشششش
 رفيق YLP السيزون اللي فاتت
 جروبي كان أشطر من جروبك على فكرة 😂♥️
 كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
-ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️<span class="who">Alaa Shaheen</span></article>
+ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️`
+      },
+      {
+        author: 'Basant Elghonemy',
+        text: `كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
+أشطر ليدر كده كده 🤍`
+      },
+      {
+        author: 'Ahmed Meghieb',
+        text: `كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️`
+      }
+    ];
 
-      <article class="msg">كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
-أشطر ليدر كده كده 🤍<span class="who">Basant Elghonemy</span></article>
+    let index = 0;
+    const storyAuthor = document.getElementById('storyAuthor');
+    const storyCounter = document.getElementById('storyCounter');
+    const storyText = document.getElementById('storyText');
 
-      <article class="msg">كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️<span class="who">Ahmed Meghieb</span></article>
+    function renderStory() {
+      const current = messages[index];
+      storyAuthor.textContent = current.author;
+      storyCounter.textContent = `${index + 1} / ${messages.length}`;
+      storyText.textContent = current.text;
+    }
+
+    document.getElementById('nextMsgBtn').addEventListener('click', () => {
+      index = (index + 1) % messages.length;
+      renderStory();
+    });
+
+    document.getElementById('prevMsgBtn').addEventListener('click', () => {
+      index = (index - 1 + messages.length) % messages.length;
+      renderStory();
+    });
+
+    const allMsgs = document.getElementById('allMsgs');
+    messages.forEach((m) => {
+      const card = document.createElement('article');
+      card.className = m.top ? 'msg top' : 'msg';
+      card.textContent = m.text;
+      const who = document.createElement('span');
+      who.className = 'who';
+      who.textContent = m.author;
+      card.appendChild(who);
+      allMsgs.appendChild(card);
+    });
+
+    const flame = document.getElementById('flame');
+    const cakeMsg = document.getElementById('cakeMsg');
+    const toggleBtn = document.getElementById('toggleCandleBtn');
+
+    function launchConfetti() {
+      const palette = ['#1e4e8c', '#d96b27', '#f2b705', '#2e7d32'];
+      for (let i = 0; i < 32; i++) {
+        const piece = document.createElement('span');
+        piece.style.cssText = `position:fixed;top:-10px;left:${Math.random() * 100}vw;width:9px;height:9px;border-radius:2px;background:${palette[i % palette.length]};z-index:999;pointer-events:none;transition:transform 1.4s linear,opacity 1.4s linear;`;
+        document.body.appendChild(piece);
+        requestAnimationFrame(() => {
+          piece.style.transform = `translateY(${window.innerHeight + 30}px) rotate(${Math.random() * 480}deg)`;
+          piece.style.opacity = '0';
+        });
+        setTimeout(() => piece.remove(), 1450);
+      }
+    }
+
+    function toggleCandle() {
+      const off = flame.classList.toggle('off');
+      cakeMsg.textContent = off ? '✨ اتطفت! إن شاء الله أمنيتك تتحقق السنة دي' : 'اتمنى أمنية واضغط على التورتة أو الزرار';
+      toggleBtn.textContent = off ? 'ولّع الشمعة 🔥' : 'اطفي الشمعة 🕯️';
+      if (off) launchConfetti();
+    }
+
+    document.getElementById('cakeSvgBtn').addEventListener('click', toggleCandle);
+    toggleBtn.addEventListener('click', toggleCandle);
+    document.getElementById('partyBtn').addEventListener('click', launchConfetti);
+
+    renderStory();
+  </script>
+</body>
+</html>
+ت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️<span class="who">Ahmed Meghieb</span></article>
     </section>
   </main>
 
