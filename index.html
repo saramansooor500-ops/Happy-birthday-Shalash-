@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كل سنة وأنت طيب يا محمد شلش</title>
+  <title>1/1 • شلش</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -19,129 +19,213 @@
       --muted: #5b6472;
       --line: #e7dcc7;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       font-family: 'Cairo', sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(242, 183, 5, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(30, 78, 140, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 48px;
       line-height: 1.85;
-      padding: 20px 14px 104px;
     }
-    .wrap { max-width: 880px; margin: 0 auto; }
-    .hero {
-      background: var(--card);
-      border: 2px solid var(--line);
-      border-top: 8px solid var(--blue);
-      border-radius: 24px;
-      padding: 30px 20px;
-      text-align: center;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
+
+    .stage {
+      width: 100%;
+      max-width: 660px;
     }
-    .pill {
-      display: inline-block;
-      background: #fff1c7;
-      color: #7c5200;
-      border: 1px solid var(--gold);
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      background: #d8ccb6;
+      transition: width 0.25s ease, background 0.25s ease;
     }
-    h1 { color: var(--blue); font-size: clamp(1.45rem, 5vw, 2.35rem); font-weight: 900; margin-bottom: 10px; }
-    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto; }
-    .section-head {
-      text-align: center;
-      color: var(--blue-dark);
-      font-size: 1.38rem;
-      font-weight: 800;
-      margin: 28px 0 12px;
-    }
-    .cake-card {
+    .dot.active { width: 26px; background: var(--orange); }
+
+    .screen {
+      display: none;
       background: var(--card);
       border: 2px solid var(--line);
-      border-radius: 24px;
-      padding: 24px 18px;
+      border-top: 7px solid var(--blue);
+      border-radius: 26px;
+      padding: 32px 22px;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
+      box-shadow: 0 14px 32px rgba(18, 49, 89, 0.09);
+      animation: pop 0.28s ease;
     }
-    .cake-btn-area { background: none; border: none; cursor: pointer; display: inline-block; margin: 6px 0; }
-    .flame { transform-origin: 80px 20px; animation: glow 0.4s ease-in-out infinite alternate; }
-    .flame.off { opacity: 0; animation: none; }
-    @keyframes glow { from { transform: scale(0.95); } to { transform: scale(1.08); } }
-    .cake-msg { color: var(--blue); font-weight: 700; margin: 6px 0 14px; min-height: 26px; }
+    .screen.active { display: block; }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gift-box {
+      font-size: 4.5rem;
+      line-height: 1.2;
+      margin: 8px 0 14px;
+      display: inline-block;
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      color: var(--blue);
+      font-size: clamp(1.45rem, 5vw, 2.15rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 22px;
+    }
+
     .btn {
       background: var(--blue);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 10px 22px;
+      padding: 12px 28px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(30, 78, 140, 0.22);
+    }
+    .btn.orange { background: var(--orange); box-shadow: 0 8px 18px rgba(217, 107, 39, 0.26); }
+    .btn.soft { background: #fff1c7; color: #7c5200; border: 1px solid var(--gold); box-shadow: none; }
+
+    .row-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    /* التورتة */
+    .cake-wrap { background: none; border: none; cursor: pointer; margin: 6px auto 10px; display: inline-block; }
+    .flame { transform-origin: 80px 20px; animation: glow 0.4s ease-in-out infinite alternate; }
+    .flame.off { opacity: 0; animation: none; }
+    @keyframes glow { from { transform: scale(0.95); } to { transform: scale(1.08); } }
+    .wish-note { color: var(--blue); font-weight: 800; min-height: 28px; margin-bottom: 10px; }
+
+    /* كروت الصفات */
+    .trait-list { display: grid; gap: 12px; text-align: right; margin-top: 14px; }
+    .trait-item {
+      background: #faf6f0;
+      border: 1.5px solid var(--line);
+      border-right: 5px solid var(--blue);
+      border-radius: 18px;
+      padding: 14px 16px;
       cursor: pointer;
     }
-    .btn.orange { background: var(--orange); }
-    .btn.ghost { background: #fff1c7; color: #7c5200; border: 1px solid var(--gold); }
-    .story-box {
-      background: var(--card);
-      border: 2px solid var(--line);
-      border-right: 7px solid var(--orange);
-      border-radius: 22px;
+    .trait-item.open { background: var(--blue); color: #fff; border-color: var(--blue-dark); border-right-color: var(--gold); }
+    .trait-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--blue); }
+    .trait-item.open .trait-head { color: var(--gold); }
+    .trait-body { display: none; margin-top: 8px; font-size: 0.95rem; }
+    .trait-item.open .trait-body { display: block; }
+
+    /* الرسالة اللي ليه */
+    .personal-letter {
+      background: #fff7e4;
+      border: 2px solid #e2cfa8;
+      border-radius: 20px;
+      padding: 24px 18px;
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      color: #2a241b;
+      margin-top: 10px;
+    }
+
+    /* رسائل الناس */
+    .msg-box {
+      background: #fff9ee;
+      border: 1.5px solid var(--line);
+      border-right: 6px solid var(--orange);
+      border-radius: 20px;
       padding: 22px 18px;
-      box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
+      text-align: right;
+      white-space: pre-line;
+      min-height: 170px;
+      margin-top: 10px;
     }
-    .story-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .story-author { font-weight: 900; color: var(--blue); font-size: 1.15rem; }
-    .story-counter { background: #eef4fc; color: var(--blue-dark); padding: 3px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; direction: ltr; }
-    .story-text { white-space: pre-line; font-size: 1.02rem; min-height: 110px; }
-    .story-controls { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
-    .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    details.trait {
-      background: var(--card);
-      border: 2px solid var(--line);
-      border-radius: 18px;
-      padding: 15px;
-      box-shadow: 0 6px 18px rgba(18, 49, 89, 0.06);
+    .msg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 900;
+      color: var(--blue);
     }
-    details.trait summary {
-      list-style: none; cursor: pointer; font-weight: 800; color: var(--blue); font-size: 1.05rem;
-      display: flex; justify-content: space-between; align-items: center;
+    .counter {
+      background: #eef4fc;
+      color: var(--blue-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      direction: ltr;
     }
-    details.trait summary::-webkit-details-marker { display: none; }
-    details.trait[open] { background: var(--blue); color: #fff; border-color: var(--blue-dark); }
-    details.trait[open] summary { color: var(--gold); margin-bottom: 8px; }
-    .letter {
-      background: #fff7e4; border: 2px solid #e2cfa8; border-radius: 22px;
-      padding: 24px 18px; text-align: center; font-family: 'Amiri', serif; font-size: 1.25rem; margin-top: 24px;
+
+    .all-list { display: none; gap: 12px; text-align: right; margin-top: 16px; }
+    .all-list.show { display: grid; }
+    .mini-msg {
+      background: #faf6f0;
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 0.94rem;
     }
-    .letter h2 { font-family: 'Cairo', sans-serif; color: var(--orange); font-size: 1.22rem; margin-bottom: 8px; }
-    .msgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .msg {
-      background: var(--card); border: 1.5px solid var(--line); border-right: 6px solid var(--blue);
-      border-radius: 18px; padding: 18px; white-space: pre-line; box-shadow: 0 6px 18px rgba(18, 49, 89, 0.06);
-    }
-    .msg.top { grid-column: 1 / -1; border-right-color: var(--orange); background: #fff9ee; }
-    .who { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 900; color: var(--blue); }
-    .party-btn {
-      position: fixed; bottom: 14px; left: 14px; background: var(--orange); color: #fff; border: none;
-      border-radius: 999px; padding: 10px 18px; font-family: inherit; font-weight: 800; font-size: 0.9rem;
-      cursor: pointer; box-shadow: 0 10px 22px rgba(217, 107, 39, 0.35); z-index: 50;
-    }
+    .mini-msg strong { display: block; color: var(--blue); margin-bottom: 6px; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <div class="pill">1 يناير • عيد ميلاد شلش</div>
-      <h1>كل سنة وأنت طيب! يا أشطر أتششششش أرررررررررر في المجرة</h1>
-      <p>غمّض عينك واتمنّى حاجة نفسك تحصل السنة دي وتكوووووون حااااجة معقووولةةةة هااااااا ترى عم نمزح أتمنى شوو مابدك أخووونا شلش 😂</p>
-    </header>
+  <main class="stage">
+    <div class="dots" id="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
 
-    <section class="cake-card">
-      <h2 class="section-head" style="margin-top:0;">اطفي الشمعة وابدأ السنة الجديدة</h2>
-      <button type="button" class="cake-btn-area" id="cakeSvgBtn" aria-label="تورتة عيد الميلاد">
+    <!-- 0: الهدية -->
+    <section class="screen active" id="s0">
+      <div class="gift-box">🎁</div>
+      <h1>في حاجة مستنياك يا شلش</h1>
+      <p class="sub">يلا افتح الهدية وشوف اللي محضّرينهولك في 1/1.</p>
+      <button type="button" class="btn orange" data-go="1">افتح الهدية</button>
+    </section>
+
+    <!-- 1: الشمعة والأمنية -->
+    <section class="screen" id="s1">
+      <h1>غمّض عينك واتمنّى أمنية</h1>
+      <p class="sub">وتكوووووون حااااجة معقووولةةةة هااااااا ترى عم نمزح أتمنى شوو مابدك أخووونا شلش 😂</p>
+      <button type="button" class="cake-wrap" id="cakeBtn" aria-label="تورتة">
         <svg width="160" height="140" viewBox="0 0 160 140">
           <rect x="24" y="80" width="112" height="44" rx="14" fill="#f2b705" />
           <rect x="38" y="54" width="84" height="30" rx="12" fill="#1e4e8c" />
@@ -149,58 +233,119 @@
           <ellipse id="flame" class="flame" cx="80" cy="15" rx="7" ry="12" fill="#ff6b00" />
         </svg>
       </button>
-      <p class="cake-msg" id="cakeMsg">اتمنى أمنية واضغط على التورتة أو الزرار</p>
-      <button type="button" class="btn" id="toggleCandleBtn">اطفي الشمعة 🕯️</button>
-    </section>
-
-    <h2 class="section-head">اقرأ الرسائل واحدة واحدة</h2>
-    <section class="story-box">
-      <div class="story-top">
-        <span class="story-author" id="storyAuthor">Shaimaa</span>
-        <span class="story-counter" id="storyCounter">1 / 7</span>
-      </div>
-      <div class="story-text" id="storyText"></div>
-      <div class="story-controls">
-        <button type="button" class="btn ghost" id="prevMsgBtn">اللي قبلها</button>
-        <button type="button" class="btn orange" id="nextMsgBtn">اللي بعدها ←</button>
+      <div class="wish-note" id="wishNote">اضغط على الشمعة واطفيها</div>
+      <div class="row-btns">
+        <button type="button" class="btn" id="blowBtn">اطفي الشمعة 🕯️</button>
+        <button type="button" class="btn orange" data-go="2">كمّل ←</button>
       </div>
     </section>
 
-    <h2 class="section-head">كلامنا عنك</h2>
-    <section class="traits">
-      <details class="trait">
-        <summary><span>✨ الطاقة الإيجابية</span><span>+</span></summary>
-        <p>حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</p>
-      </details>
-      <details class="trait">
-        <summary><span>🤝 الجدعنة</span><span>+</span></summary>
-        <p>حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</p>
-      </details>
-      <details class="trait">
-        <summary><span>💙 القلب الطيب</span><span>+</span></summary>
-        <p>حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</p>
-      </details>
-      <details class="trait">
-        <summary><span>😂 خفة الدم</span><span>+</span></summary>
-        <p>من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</p>
-      </details>
+    <!-- 2: كلامنا عنه -->
+    <section class="screen" id="s2">
+      <h1>شوية حاجات فيك بتعلّم</h1>
+      <p class="sub">اضغط على كل سطر عشان يفتح</p>
+      <div class="trait-list">
+        <div class="trait-item" onclick="this.classList.toggle('open')">
+          <div class="trait-head"><span>✨ الطاقة اللي بتدخل معاك</span><span>+</span></div>
+          <div class="trait-body">حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</div>
+        </div>
+        <div class="trait-item" onclick="this.classList.toggle('open')">
+          <div class="trait-head"><span>🤝 وقت الجدعنة</span><span>+</span></div>
+          <div class="trait-body">حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</div>
+        </div>
+        <div class="trait-item" onclick="this.classList.toggle('open')">
+          <div class="trait-head"><span>💙 حنية قلبك</span><span>+</span></div>
+          <div class="trait-body">حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</div>
+        </div>
+        <div class="trait-item" onclick="this.classList.toggle('open')">
+          <div class="trait-head"><span>😂 ضحكتك وهزارك</span><span>+</span></div>
+          <div class="trait-body">من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</div>
+        </div>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn soft" data-go="1">رجوع</button>
+        <button type="button" class="btn orange" data-go="3">اللي بعدها ←</button>
+      </div>
     </section>
 
-    <section class="letter">
-      <h2>رسالة صغننة لليدر الأتششش أررر الشاطر جدًا</h2>
-      <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
+    <!-- 3: الرسالة اللي ليه -->
+    <section class="screen" id="s3">
+      <h1>كلمتين ليك إنت</h1>
+      <div class="personal-letter">
+        كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn soft" data-go="2">رجوع</button>
+        <button type="button" class="btn orange" data-go="4">شوف مسدجات الصحاب ←</button>
+      </div>
     </section>
 
-    <h2 class="section-head">كل المسدجات</h2>
-    <section class="msgs" id="allMsgs"></section>
+    <!-- 4: مسدجات الناس -->
+    <section class="screen" id="s4">
+      <h1>من الناس اللي بتحبك</h1>
+      <div class="msg-box">
+        <div class="msg-meta">
+          <span id="msgWho">Shaimaa</span>
+          <span class="counter" id="msgCount">1 / 7</span>
+        </div>
+        <div id="msgBody"></div>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn soft" id="prevBtn">اللي قبلها</button>
+        <button type="button" class="btn orange" id="nextBtn">اللي بعدها ←</button>
+        <button type="button" class="btn" id="showAllBtn">عرض الكل</button>
+      </div>
+      <div class="all-list" id="allList"></div>
+    </section>
   </main>
 
-  <button type="button" class="party-btn" id="partyBtn">احتفل 🎊</button>
-
   <script>
-    const messages = [
-      { author: 'Shaimaa', top: true, text: `صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب\nصديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق\nبجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم\nبتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن\nالأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي\nكل الدعم والتمنيات اللذيذة 💙` },
-      { author: 'Nourhan Kholef', text: `كل سنة وأنت طيب يا شلش\nمن أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍` },
+    const screens = document.querySelectorAll('.screen');
+    const dots = document.querySelectorAll('.dot');
+
+    function goTo(step) {
+      screens.forEach((s, i) => s.classList.toggle('active', i === step));
+      dots.forEach((d, i) => d.classList.toggle('active', i === step));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-go]').forEach((btn) => {
+      btn.addEventListener('click', () => goTo(Number(btn.dataset.go)));
+    });
+
+    const flame = document.getElementById('flame');
+    const wishNote = document.getElementById('wishNote');
+    const blowBtn = document.getElementById('blowBtn');
+
+    function blow() {
+      const off = flame.classList.toggle('off');
+      wishNote.textContent = off ? '✨ اتطفت.. يا رب السنة دي تتحقق' : 'اضغط على الشمعة واطفيها';
+      blowBtn.textContent = off ? 'ولّعها تاني 🔥' : 'اطفي الشمعة 🕯️';
+    }
+    document.getElementById('cakeBtn').addEventListener('click', blow);
+    blowBtn.addEventListener('click', blow);
+
+    const msgs = [
+      {
+        who: 'Shaimaa',
+        text: `صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب\nصديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق\nبجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم\nبتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن\nالأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي\nكل الدعم والتمنيات اللذيذة 💙`
+      },
+      {
+        who: 'Nourhan Kholef',
+        text: `كل سنة وأنت طيب يا شلش\nمن أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍`
+      },
+      {
+        who: 'Rehab Morshedy',
+        text: `كل سنة وأنت طيب يا شلششششش\nوعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك\nاللي كمل الـ 22 بقى\nأشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها\nشكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده\nوبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه\nكل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙`
+      },
+      {
+        who: 'Mohamed Elgendy',
+        text: `ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉`
+      },
+      {
+        who: 'Alaa Shaheen',
+        text: `شلشششش\nرفيق YLP السيزون اللي فاتت\nجروبي كان أشطر من جروبك على فكرة
+  { author: 'Nourhan Kholef', text: `كل سنة وأنت طيب يا شلش\nمن أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍` },
       { author: 'Rehab Morshedy', text: `كل سنة وأنت طيب يا شلششششش\nوعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك\nاللي كمل الـ 22 بقى\nأشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها\nشكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده\nوبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه\nكل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙` },
       { author: 'Mohamed Elgendy', text: `ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉` },
       { author: 'Alaa Shaheen', text: `شلشششش\nرفيق YLP السيزون اللي فاتت\nجروبي كان أشطر من جروبك على فكرة 😂♥️\nكل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك\nومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️` },
