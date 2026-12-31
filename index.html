@@ -19,19 +19,15 @@
       --muted: #5b6472;
       --line: #e7dcc7;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.85;
-      padding: 20px 14px 96px;
+      padding: 20px 14px 104px;
     }
-
-    .wrap { max-width: 900px; margin: 0 auto; }
-
+    .wrap { max-width: 880px; margin: 0 auto; }
     .hero {
       background: var(--card);
       border: 2px solid var(--line);
@@ -42,7 +38,6 @@
       margin-bottom: 24px;
       box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
     }
-
     .pill {
       display: inline-block;
       background: #fff1c7;
@@ -54,18 +49,15 @@
       font-weight: 800;
       margin-bottom: 10px;
     }
-
-    h1 { color: var(--blue); font-size: clamp(1.45rem, 5vw, 2.4rem); font-weight: 900; margin-bottom: 10px; }
+    h1 { color: var(--blue); font-size: clamp(1.45rem, 5vw, 2.35rem); font-weight: 900; margin-bottom: 10px; }
     .hero p { color: var(--muted); max-width: 650px; margin: 0 auto; }
-
     .section-head {
       text-align: center;
       color: var(--blue-dark);
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
-      margin: 30px 0 12px;
+      margin: 28px 0 12px;
     }
-
     .cake-card {
       background: var(--card);
       border: 2px solid var(--line);
@@ -74,144 +66,68 @@
       text-align: center;
       box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
     }
-
     .cake-btn-area { background: none; border: none; cursor: pointer; display: inline-block; margin: 6px 0; }
     .flame { transform-origin: 80px 20px; animation: glow 0.4s ease-in-out infinite alternate; }
     .flame.off { opacity: 0; animation: none; }
     @keyframes glow { from { transform: scale(0.95); } to { transform: scale(1.08); } }
-
     .cake-msg { color: var(--blue); font-weight: 700; margin: 6px 0 14px; min-height: 26px; }
-
     .btn {
       background: var(--blue);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 10px 24px;
+      padding: 10px 22px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       cursor: pointer;
     }
-
     .btn.orange { background: var(--orange); }
     .btn.ghost { background: #fff1c7; color: #7c5200; border: 1px solid var(--gold); }
-
-    /* عارض الرسائل خطوة بخطوة */
     .story-box {
       background: var(--card);
       border: 2px solid var(--line);
       border-right: 7px solid var(--orange);
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
     }
-
-    .story-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
+    .story-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .story-author { font-weight: 900; color: var(--blue); font-size: 1.15rem; }
-    .story-counter {
-      background: #eef4fc;
-      color: var(--blue-dark);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
-    }
-
-    .story-text { white-space: pre-line; font-size: 1.03rem; min-height: 110px; }
-
-    .story-controls {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    .traits {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-
+    .story-counter { background: #eef4fc; color: var(--blue-dark); padding: 3px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; direction: ltr; }
+    .story-text { white-space: pre-line; font-size: 1.02rem; min-height: 110px; }
+    .story-controls { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+    .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     details.trait {
       background: var(--card);
       border: 2px solid var(--line);
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: 0 6px 18px rgba(18, 49, 89, 0.06);
     }
-
     details.trait summary {
-      list-style: none;
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--blue);
-      font-size: 1.06rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      list-style: none; cursor: pointer; font-weight: 800; color: var(--blue); font-size: 1.05rem;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
     details.trait summary::-webkit-details-marker { display: none; }
     details.trait[open] { background: var(--blue); color: #fff; border-color: var(--blue-dark); }
-    details.trait[open] summary { color: var(--gold); margin-bottom: 10px; }
-    details.trait p { font-size: 0.94rem; }
-
+    details.trait[open] summary { color: var(--gold); margin-bottom: 8px; }
     .letter {
-      background: #fff7e4;
-      border: 2px solid #e2cfa8;
-      border-radius: 22px;
-      padding: 26px 20px;
-      text-align: center;
-      font-family: 'Amiri', serif;
-      font-size: 1.28rem;
-      margin-top: 26px;
+      background: #fff7e4; border: 2px solid #e2cfa8; border-radius: 22px;
+      padding: 24px 18px; text-align: center; font-family: 'Amiri', serif; font-size: 1.25rem; margin-top: 24px;
     }
-
-    .letter h2 { font-family: 'Cairo', sans-serif; color: var(--orange); font-size: 1.25rem; margin-bottom: 8px; }
-
-    .msgs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
+    .letter h2 { font-family: 'Cairo', sans-serif; color: var(--orange); font-size: 1.22rem; margin-bottom: 8px; }
+    .msgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .msg {
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      border-right: 6px solid var(--blue);
-      border-radius: 18px;
-      padding: 18px;
-      white-space: pre-line;
-      box-shadow: 0 6px 18px rgba(18, 49, 89, 0.06);
+      background: var(--card); border: 1.5px solid var(--line); border-right: 6px solid var(--blue);
+      border-radius: 18px; padding: 18px; white-space: pre-line; box-shadow: 0 6px 18px rgba(18, 49, 89, 0.06);
     }
-
     .msg.top { grid-column: 1 / -1; border-right-color: var(--orange); background: #fff9ee; }
     .who { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 900; color: var(--blue); }
-
     .party-btn {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(217, 107, 39, 0.35);
-      z-index: 50;
+      position: fixed; bottom: 14px; left: 14px; background: var(--orange); color: #fff; border: none;
+      border-radius: 999px; padding: 10px 18px; font-family: inherit; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; box-shadow: 0 10px 22px rgba(217, 107, 39, 0.35); z-index: 50;
     }
   </style>
 </head>
@@ -283,52 +199,13 @@
 
   <script>
     const messages = [
-      {
-        author: 'Shaimaa',
-        top: true,
-        text: `صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
-صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
-بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
-بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
-الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
-كل الدعم والتمنيات اللذيذة 💙`
-      },
-      {
-        author: 'Nourhan Kholef',
-        text: `كل سنة وأنت طيب يا شلش
-من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍`
-      },
-      {
-        author: 'Rehab Morshedy',
-        text: `كل سنة وأنت طيب يا شلششششش
-وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
-اللي كمل الـ 22 بقى
-أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
-شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
-وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
-كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙`
-      },
-      {
-        author: 'Mohamed Elgendy',
-        text: `ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉`
-      },
-      {
-        author: 'Alaa Shaheen',
-        text: `شلشششش
-رفيق YLP السيزون اللي فاتت
-جروبي كان أشطر من جروبك على فكرة 😂♥️
-كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
-ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️`
-      },
-      {
-        author: 'Basant Elghonemy',
-        text: `كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
-أشطر ليدر كده كده 🤍`
-      },
-      {
-        author: 'Ahmed Meghieb',
-        text: `كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️`
-      }
+      { author: 'Shaimaa', top: true, text: `صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب\nصديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق\nبجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم\nبتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن\nالأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي\nكل الدعم والتمنيات اللذيذة 💙` },
+      { author: 'Nourhan Kholef', text: `كل سنة وأنت طيب يا شلش\nمن أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍` },
+      { author: 'Rehab Morshedy', text: `كل سنة وأنت طيب يا شلششششش\nوعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك\nاللي كمل الـ 22 بقى\nأشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها\nشكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده\nوبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه\nكل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙` },
+      { author: 'Mohamed Elgendy', text: `ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉` },
+      { author: 'Alaa Shaheen', text: `شلشششش\nرفيق YLP السيزون اللي فاتت\nجروبي كان أشطر من جروبك على فكرة 😂♥️\nكل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك\nومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️` },
+      { author: 'Basant Elghonemy', text: `كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد\nأشطر ليدر كده كده 🤍` },
+      { author: 'Ahmed Meghieb', text: `كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️` }
     ];
 
     let index = 0;
@@ -339,19 +216,12 @@
     function renderStory() {
       const current = messages[index];
       storyAuthor.textContent = current.author;
-      storyCounter.textContent = `${index + 1} / ${messages.length}`;
+      storyCounter.textContent = (index + 1) + ' / ' + messages.length;
       storyText.textContent = current.text;
     }
 
-    document.getElementById('nextMsgBtn').addEventListener('click', () => {
-      index = (index + 1) % messages.length;
-      renderStory();
-    });
-
-    document.getElementById('prevMsgBtn').addEventListener('click', () => {
-      index = (index - 1 + messages.length) % messages.length;
-      renderStory();
-    });
+    document.getElementById('nextMsgBtn').addEventListener('click', () => { index = (index + 1) % messages.length; renderStory(); });
+    document.getElementById('prevMsgBtn').addEventListener('click', () => { index = (index - 1 + messages.length) % messages.length; renderStory(); });
 
     const allMsgs = document.getElementById('allMsgs');
     messages.forEach((m) => {
@@ -373,10 +243,10 @@
       const palette = ['#1e4e8c', '#d96b27', '#f2b705', '#2e7d32'];
       for (let i = 0; i < 32; i++) {
         const piece = document.createElement('span');
-        piece.style.cssText = `position:fixed;top:-10px;left:${Math.random() * 100}vw;width:9px;height:9px;border-radius:2px;background:${palette[i % palette.length]};z-index:999;pointer-events:none;transition:transform 1.4s linear,opacity 1.4s linear;`;
+        piece.style.cssText = 'position:fixed;top:-10px;left:' + (Math.random() * 100) + 'vw;width:9px;height:9px;border-radius:2px;background:' + palette[i % palette.length] + ';z-index:999;pointer-events:none;transition:transform 1.4s linear,opacity 1.4s linear;';
         document.body.appendChild(piece);
         requestAnimationFrame(() => {
-          piece.style.transform = `translateY(${window.innerHeight + 30}px) rotate(${Math.random() * 480}deg)`;
+          piece.style.transform = 'translateY(' + (window.innerHeight + 30) + 'px) rotate(' + (Math.random() * 480) + 'deg)';
           piece.style.opacity = '0';
         });
         setTimeout(() => piece.remove(), 1450);
@@ -395,735 +265,6 @@
     document.getElementById('partyBtn').addEventListener('click', launchConfetti);
 
     renderStory();
-  </script>
-</body>
-</html>
-ت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️<span class="who">Ahmed Meghieb</span></article>
-    </section>
-  </main>
-
-  <button type="button" class="party-btn" id="partyBtn">احتفل 🎊</button>
-
-  <script>
-    const flame = document.getElementById('flame');
-    const cakeMsg = document.getElementById('cakeMsg');
-    const toggleBtn = document.getElementById('toggleCandleBtn');
-
-    function launchConfetti() {
-      const palette = ['#1e4e8c', '#d96b27', '#f2b705', '#2e7d32'];
-      for (let i = 0; i < 32; i++) {
-        const piece = document.createElement('span');
-        piece.style.cssText = `position:fixed;top:-10px;left:${Math.random() * 100}vw;width:9px;height:9px;border-radius:2px;background:${palette[i % palette.length]};z-index:999;pointer-events:none;transition:transform 1.4s linear,opacity 1.4s linear;`;
-        document.body.appendChild(piece);
-        requestAnimationFrame(() => {
-          piece.style.transform = `translateY(${window.innerHeight + 30}px) rotate(${Math.random() * 480}deg)`;
-          piece.style.opacity = '0';
-        });
-        setTimeout(() => piece.remove(), 1450);
-      }
-    }
-
-    function toggleCandle() {
-      const off = flame.classList.toggle('off');
-      cakeMsg.textContent = off ? '✨ اتطفت! إن شاء الله أمنيتك تتحقق السنة دي' : 'اتمنى أمنية واضغط على التورتة أو الزرار';
-      toggleBtn.textContent = off ? 'ولّع الشمعة 🔥' : 'اطفي الشمعة 🕯️';
-      if (off) launchConfetti();
-    }
-
-    document.getElementById('cakeSvgBtn').addEventListener('click', toggleCandle);
-    toggleBtn.addEventListener('click', toggleCandle);
-    document.getElementById('partyBtn').addEventListener('click', launchConfetti);
-  </script>
-</body>
-</html>
-فسك.</div>
-        </div>
-
-        <div class="trait-card" onclick="this.classList.toggle('active')">
-          <div class="icon">😂</div>
-          <h3>خفة الدم</h3>
-          <div class="hint">اضغط هنا 👇</div>
-          <div class="content">من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="letter">
-        <h3>رسالة صغننة لليدر الأتششش أررر الشاطر جدًا</h3>
-        <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">مسدجات من القلب</h2>
-      <div class="messages-grid">
-        <article class="msg-card featured">
-          <div>صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
-صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
-بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
-بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
-الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
-كل الدعم والتمنيات اللذيذة 💙</div>
-          <span class="msg-author">Shaimaa</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا شلش
-من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍</div>
-          <span class="msg-author">Nourhan Kholef</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا شلششششش
-وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
-اللي كمل الـ 22 بقى
-أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
-شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
-وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
-كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙</div>
-          <span class="msg-author">Rehab Morshedy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉</div>
-          <span class="msg-author">Mohamed Elgendy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>شلشششش
-رفيق YLP السيزون اللي فاتت
-جروبي كان أشطر من جروبك على فكرة 😂♥️
-كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
-ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️</div>
-          <span class="msg-author">Alaa Shaheen</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
-أشطر ليدر كده كده 🤍</div>
-          <span class="msg-author">Basant Elghonemy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️</div>
-          <span class="msg-author">Ahmed Meghieb</span>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <button class="fab" id="fabBtn" type="button">احتفل 🎊</button>
-
-  <script>
-    const flame = document.getElementById('flame');
-    const cakeStatus = document.getElementById('cakeStatus');
-    const cakeBtn = document.getElementById('cakeBtn');
-    const cakeStage = document.getElementById('cakeStage');
-    const fabBtn = document.getElementById('fabBtn');
-
-    function toggleCandle() {
-      const isOff = flame.classList.toggle('off');
-      cakeStatus.textContent = isOff ? '✨ اتطفت! إن شاء الله أمنيتك تتحقق السنة دي' : 'اتمنى أمنية واضغط على التورتة أو الزرار';
-      cakeBtn.textContent = isOff ? 'ولّع الشمعة 🔥' : 'اطفي الشمعة 🕯️';
-      if (isOff) celebrate();
-    }
-
-    function celebrate() {
-      const colors = ['#1E4E8C', '#D96B27', '#F2B705', '#2E7D32'];
-      for (let i = 0; i < 36; i++) {
-        const dot = document.createElement('div');
-        dot.style.cssText = 'position:fixed;top:-12px;left:' + (Math.random() * 100) + 'vw;width:10px;height:10px;border-radius:3px;z-index:1000;background:' + colors[i % colors.length] + ';transition:transform 1.5s ease-out,opacity 1.5s ease-out;pointer-events:none;';
-        document.body.appendChild(dot);
-        setTimeout(() => {
-          dot.style.transform = 'translateY(' + (window.innerHeight + 40) + 'px) rotate(' + (Math.random() * 540) + 'deg)';
-          dot.style.opacity = '0';
-        }, 20);
-        setTimeout(() => dot.remove(), 1600);
-      }
-    }
-
-    cakeBtn.addEventListener('click', toggleCandle);
-    cakeStage.addEventListener('click', toggleCandle);
-    fabBtn.addEventListener('click', celebrate);
-  </script>
-</body>
-</html>
-64 T94 64 T122 64 L122 59 Q122 54 114 54 L46 54 Q38 54 38 59 Z" fill="#D96B27" />
-            <rect x="74" y="25" width="12" height="31" rx="4" fill="#FFFDF9" stroke="#1E4E8C" stroke-width="2" />
-            <ellipse id="flame" class="flame" cx="80" cy="14" rx="7" ry="12" fill="#FF6B00" />
-          </svg>
-        </div>
-        <p class="cake-status" id="cakeStatus">اتمنى أمنية واضغط على التورتة أو الزرار</p>
-        <button class="cake-btn" id="cakeBtn" onclick="toggleCandle()">اطفي الشمعة 🕯️</button>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">كروت بتتقلب</h2>
-      <p class="section-sub">اضغط على كل كارت وشوف كلامنا عنك</p>
-      <div class="cards-grid">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">✨</div><h3>الطاقة الإيجابية</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">🤝</div><h3>الجدعنة</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">💙</div><h3>القلب الطيب</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">😂</div><h3>خفة الدم</h3><span>اضغط للقلب</span></div>
-            <div class="face back">من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="letter">
-        <h3>رسالة صغننة لليدر الأتششش أررر الشاطر جدًا</h3>
-        <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">مسدجات من القلب</h2>
-      <div class="messages-grid">
-        <article class="msg-card featured">
-          <div>صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
-صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
-بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
-بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
-الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
-كل الدعم والتمنيات اللذيذة 💙</div>
-          <span class="msg-author">Shaimaa</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا شلش
-من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍</div>
-          <span class="msg-author">Nourhan Kholef</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا شلششششش
-وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
-اللي كمل الـ 22 بقى
-أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
-شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
-وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
-كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙</div>
-          <span class="msg-author">Rehab Morshedy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉</div>
-          <span class="msg-author">Mohamed Elgendy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>شلشششش
-رفيق YLP السيزون اللي فاتت
-جروبي كان أشطر من جروبك على فكرة 😂♥️
-كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
-ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️</div>
-          <span class="msg-author">Alaa Shaheen</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
-أشطر ليدر كده كده 🤍</div>
-          <span class="msg-author">Basant Elghonemy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️</div>
-          <span class="msg-author">Ahmed Meghieb</span>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <button class="fab" onclick="celebrate()">احتفل 🎊</button>
-
-  <script>
-    function openGift() {
-      document.getElementById('curtain').classList.add('hide');
-      celebrate();
-    }
-    function toggleCandle() {
-      const flame = document.getElementById('flame');
-      const status = document.getElementById('cakeStatus');
-      const btn = document.getElementById('cakeBtn');
-      const isOff = flame.classList.toggle('off');
-      status.textContent = isOff ? '✨ اتطفت! إن شاء الله أمنيتك تتحقق السنة دي' : 'اتمنى أمنية واضغط على التورتة أو الزرار';
-      btn.textContent = isOff ? 'ولّع الشمعة 🔥' : 'اطفي الشمعة 🕯️';
-      if (isOff) celebrate();
-    }
-    function celebrate() {
-      const colors = ['#1E4E8C', '#D96B27', '#F2B705', '#2E7D32'];
-      for (let i = 0; i < 38; i++) {
-        const dot = document.createElement('div');
-        dot.style.cssText = `
-          position:fixed; top:-12px; left:${Math.random() * 100}vw;
-          width:10px; height:10px; border-radius:2px; z-index:1000;
-          background:${colors[i % colors.length]};
-          transition: transform 1.6s ease-out, opacity 1.6s ease-out;
-        `;
-        document.body.appendChild(dot);
-        requestAnimationFrame(() => {
-          dot.style.transform = `translateY(${window.innerHeight + 40}px) rotate(${Math.random() * 540}deg)`;
-          dot.style.opacity = '0';
-        });
-        setTimeout(() => dot.remove(), 1700);
-      }
-    }
-  </script>
-</body>
-</html>
-er);
-      border-right: 6px solid var(--royal);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      white-space: pre-line;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .msg-card.featured {
-      grid-column: 1 / -1;
-      border-right-color: var(--orange);
-      background: linear-gradient(135deg, #FFFDF7, #FFF6E6);
-    }
-    .msg-author {
-      display: inline-block;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      color: var(--royal);
-    }
-
-    .fab {
-      position: fixed;
-      bottom: 22px;
-      left: 22px;
-      background: linear-gradient(135deg, var(--orange), #B95315);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 24px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(217, 107, 39, 0.4);
-      z-index: 50;
-    }
-  </style>
-</head>
-<body>
-  <div id="curtain">
-    <div class="curtain-emoji">🎁</div>
-    <div class="badge">1/1 • عيد ميلاد شلش</div>
-    <h1 style="color:#FFFDF9;">مفاجأة لمحمد شلش 🎉</h1>
-    <p style="color:#FFFDF9;">جاهز تفتح الهدية وتشوف اللي مستنيك؟</p>
-    <button class="open-btn" onclick="openGift()">افتح الهدية</button>
-  </div>
-
-  <main class="container">
-    <header class="hero">
-      <div class="badge">1 يناير</div>
-      <h1>كل سنة وأنت طيب! يا أشطر أتششششش أرررررررررر في المجرة</h1>
-      <p>غمّض عينك واتمنّى حاجة نفسك تحصل السنة دي وتكوووووون حااااجة معقووولةةةة هااااااا ترى عم نمزح أتمنى شوو مابدك أخووونا شلش 😂</p>
-    </header>
-
-    <section>
-      <div class="cake-box">
-        <h2 class="section-title">اطفي الشمعة وابدأ السنة الجديدة</h2>
-        <div class="cake-stage" onclick="toggleCandle()" title="اضغط على التورتة">
-          <svg width="170" height="155" viewBox="0 0 160 145" aria-label="تورتة عيد الميلاد">
-            <ellipse cx="80" cy="132" rx="64" ry="9" fill="rgba(30,78,140,0.12)" />
-            <rect x="24" y="82" width="112" height="44" rx="14" fill="#F2B705" />
-            <path d="M24 94 Q40 106 56 94 T88 94 T120 94 T136 94 L136 88 Q136 82 128 82 L32 82 Q24 82 24 88 Z" fill="#FFFDF9" opacity="0.85" />
-            <rect x="38" y="54" width="84" height="30" rx="12" fill="#1E4E8C" />
-            <path d="M38 64 Q52 74 66 64 T94 64 T122 64 L122 59 Q122 54 114 54 L46 54 Q38 54 38 59 Z" fill="#D96B27" />
-            <rect x="74" y="25" width="12" height="31" rx="4" fill="#FFFDF9" stroke="#1E4E8C" stroke-width="2" />
-            <ellipse id="flame" class="flame" cx="80" cy="14" rx="7" ry="12" fill="#FF6B00" />
-          </svg>
-        </div>
-        <p class="cake-status" id="cakeStatus">اتمنى أمنية واضغط على التورتة أو الزرار</p>
-        <button class="cake-btn" id="cakeBtn" onclick="toggleCandle()">اطفي الشمعة 🕯️</button>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">ألبوم الذكريات</h2>
-      <p class="section-sub">لو صورة مش ظاهرة تلقائيًا، ارفعها من الزرار اللي تحتها أو تأكد إن اسم الملف في GitHub نفس الاسم.</p>
-      <div class="gallery">
-        <div class="polaroid">
-          <div class="photo-frame" id="frame-0">
-            <img id="img-0" src="1002226571.jpg" alt="صورة الطربوش" onerror="markBroken(0, '1002226571.jpg')" />
-            <div class="photo-fallback"><span>📸 صورة الطربوش</span><code>1002226571.jpg</code></div>
-          </div>
-          <div class="caption">عمدة ده ولا إيه...</div>
-          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(0, this)" /></label>
-        </div>
-
-        <div class="polaroid">
-          <div class="photo-frame" id="frame-1">
-            <img id="img-1" src="1002226569.jpg" alt="صورة الكورة" onerror="markBroken(1, '1002226569.jpg')" />
-            <div class="photo-fallback"><span>⚽ صورة الكورة</span><code>1002226569.jpg</code></div>
-          </div>
-          <div class="caption">أرمي الكورة فين عاوز أكسب</div>
-          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(1, this)" /></label>
-        </div>
-
-        <div class="polaroid">
-          <div class="photo-frame" id="frame-2">
-            <img id="img-2" src="1002226588.jpg" alt="صورة الأشرينج" onerror="markBroken(2, '1002226588.jpg')" />
-            <div class="photo-fallback"><span>😅 صورة الأشرينج</span><code>1002226588.jpg</code></div>
-          </div>
-          <div class="caption">يارب نخلص الأشرينج ده أنا زهقت! كان مالها لو قعدت في البيت</div>
-          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(2, this)" /></label>
-        </div>
-
-        <div class="polaroid">
-          <div class="photo-frame" id="frame-3">
-            <img id="img-3" src="1002226630.png" alt="الصورة الأخيرة" onerror="markBroken(3, '1002226630.png')" />
-            <div class="photo-fallback"><span>🤌🏻 الصورة الأخيرة</span><code>1002226630.png</code></div>
-          </div>
-          <div class="caption">اصبروا عليا بس ده أنا هصدمكم 🤌🏻</div>
-          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(3, this)" /></label>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">كروت بتتقلب</h2>
-      <p class="section-sub">اضغط على كل كارت وشوف كلامنا عنك</p>
-      <div class="cards-grid">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">✨</div><h3>الطاقة الإيجابية</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">🤝</div><h3>الجدعنة</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">💙</div><h3>القلب الطيب</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><div class="icon">😂</div><h3>خفة الدم</h3><span>اضغط للقلب</span></div>
-            <div class="face back">من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="letter">
-        <h3>رسالة صغننة لليدر الأتششش أررر الشاطر جدًا</h3>
-        <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">مسدجات من القلب</h2>
-      <div class="messages-grid">
-        <article class="msg-card featured">
-          <div>صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
-صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
-بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
-بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
-الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
-كل الدعم والتمنيات اللذيذة 💙</div>
-          <span class="msg-author">Shaimaa</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا شلش
-من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍</div>
-          <span class="msg-author">Nourhan Kholef</span>
-        </article>
-
-        <article class="msg-card">
-          <div>كل سنة وأنت طيب يا شلششششش
-وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
-اللي كمل الـ 22 بقى
-أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
-شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
-وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
-كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙</div>
-          <span class="msg-author">Rehab Morshedy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉</div>
-          <span class="msg-author">Mohamed Elgendy</span>
-        </article>
-
-        <article class="msg-card">
-          <div>شلشششش
-رفيق YLP السيزون اللي فاتت
-جروبي كان أشطر من جروبك على فكرة 😂♥️
-كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
-ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️</div>
-          <span class="msg-author">Alaa Shaheen</span>
-        </article>
-
-        <article clasame"><img id="img-2" src="1002226588.jpg" alt="صورة الأشرينج" /></div>
-          <div class="caption">يارب نخلص الأشرينج ده أنا زهقت! كان مالها لو قعدت في البيت</div>
-          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(2, this)" /></label>
-        </div>
-        <div class="polaroid">
-          <div class="photo-frame"><img id="img-3" src="1002226630.png" alt="الصورة الأخيرة" /></div>
-          <div class="caption">اصبروا عليا بس ده أنا هصدمكم 🤌🏻</div>
-          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(3, this)" /></label>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">كروت بتتقلب</h2>
-      <p class="section-sub">اضغط على كل كارت وشوف كلامنا عنك</p>
-      <div class="cards-grid">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><h3>الطاقة الإيجابية</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><h3>الجدعنة</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><h3>القلب الطيب</h3><span>اضغط للقلب</span></div>
-            <div class="face back">حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="face front"><h3>خفة الدم</h3><span>اضغط للقلب</span></div>
-            <div class="face back">من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="letter">
-        <h3>رسالة صغننة لليدر الأتششش أررر الشاطر جدًا</h3>
-        <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">مسدجات من القلب</h2>
-      <div class="messages-grid">
-        <article class="msg-card featured">
-          صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
-          صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
-          بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
-          بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
-          الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
-          كل الدعم والتمنيات اللذيذة 💙
-          <span class="msg-author">Shaimaa</span>
-        </article>
-
-        <article class="msg-card">
-          كل سنة وأنت طيب يا شلش
-          من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍
-          <span class="msg-author">Nourhan Kholef</span>
-        </article>
-
-        <article class="msg-card">
-          كل سنة وأنت طيب يا شلششششش
-          وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
-          اللي كمل الـ 22 بقى
-          أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
-          شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
-          وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
-          كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙
-          <span class="msg-author">Rehab Morshedy</span>
-        </article>
-
-        <article class="msg-card">
-          ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉
-          <span class="msg-author">Mohamed Elgendy</span>
-        </article>
-
-        <article class="msg-card">
-          شلشششش
-          رفيق YLP السيزون اللي فاتت
-          جروبي كان أشطر من جروبك على فكرة 😂♥️
-          كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
-          ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️
-          <span class="msg-author">Alaa Shaheen</span>
-        </article>
-
-        <article class="msg-card">
-          كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
-          أشطر ليدر كده كده 🤍
-          <span class="msg-author">Basant Elghonemy</span>
-        </article>
-
-        <article class="msg-card">
-          كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️
-          <span class="msg-author">Ahmed Meghieb</span>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <button class="fab" onclick="celebrate()">احتفل 🎊</button>
-
-  <script>
-    function openGift() {
-      document.getElementById('curtain').classList.add('hide');
-      celebrate();
-    }
-    function toggleCandle() {
-      document.getElementById('flame').classList.toggle('off');
-    }
-    function savePhoto(index, input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        localStorage.setItem('shalsh_photo_' + index, reader.result);
-        document.getElementById('img-' + index).src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    }
-    window.addEventListener('DOMContentLoaded', () => {
-      for (let i = 0; i < 4; i++) {
-        const saved = localStorage.getItem('shalsh_photo_' + i);
-        if (saved) document.getElementById('img-' + i).src = saved;
-      }
-    });
-    function celebrate() {
-      const colors = ['#1E4E8C', '#D96B27', '#F2B705', '#2E7D32'];
-      for (let i = 0; i < 36; i++) {
-        const dot = document.createElement('div');
-        dot.style.cssText = `
-          position:fixed; top:-12px; left:${Math.random() * 100}vw;
-          width:10px; height:10px; border-radius:2px; z-index:1000;
-          background:${colors[i % colors.length]};
-          transition: transform 1.6s ease-out, opacity 1.6s ease-out;
-        `;
-        document.body.appendChild(dot);
-        requestAnimationFrame(() => {
-          dot.style.transform = `translateY(${window.innerHeight + 40}px) rotate(${Math.random() * 540}deg)`;
-          dot.style.opacity = '0';
-        });
-        setTimeout(() => dot.remove(), 1700);
-      }
-    }
-  </script>
-</body>
-</html>
- <img src="1002226571.jpg" alt="صورة الطربوش" />
-        <figcaption class="polaroid-caption">عمدة ده ولا إيه...</figcaption>
-      </figure>
-
-      <figure class="polaroid">
-        <img src="1002226569.jpg" alt="صورة الكورة" />
-        <figcaption class="polaroid-caption">أرمي الكورة فين عاوز أكسب</figcaption>
-      </figure>
-
-      <figure class="polaroid">
-        <img src="1002226588.jpg" alt="صورة الأشرينج" />
-        <figcaption class="polaroid-caption">يارب نخلص الأشرينج ده أنا زهقت! كان مالها لو قعدت في البيت</figcaption>
-      </figure>
-
-      <figure class="polaroid">
-        <img src="1002226630.png" alt="الصورة الأخيرة" />
-        <figcaption class="polaroid-caption">اصبروا عليا بس ده أنا هصدمكم 🤌🏻</figcaption>
-      </figure>
-    </section>
-
-    <!-- الرسائل -->
-    <h3 class="section-title">💌 رسائل ليك</h3>
-    <section class="messages-list">
-      <article class="msg-card open">
-        <button class="msg-header" type="button" onclick="toggleMsg(this)">
-          <span>Shaimaa</span>
-          <span class="tag">رسالة 1</span>
-        </button>
-        <div class="msg-body">
-          كل سنة وإنت طيب يا شلش، ربنا يفرح قلبك دايماً ويكتبلك الخير في كل خطوة جاية.
-        </div>
-      </article>
-
-      <article class="msg-card">
-        <button class="msg-header" type="button" onclick="toggleMsg(this)">
-          <span>Nourhan Kholef</span>
-          <span class="tag">رسالة 2</span>
-        </button>
-        <div class="msg-body">
-          Happy birthday Mohamed! دايماً منور ومجمعنا على الضحك، سنة كلها نجاحات وتحقيق أحلام.
-        </div>
-      </article>
-    </section>
-
-    <p class="footer-note">صُنِع بحب لمحمد شلش 🎈</p>
-  </main>
-
-  <script>
-    const curtain = document.getElementById('curtain');
-    const enterBtn = document.getElementById('enterBtn');
-    const cakeCard = document.getElementById('cakeCard');
-    const cakeStage = document.getElementById('cakeStage');
-    const blowBtn = document.getElementById('blowBtn');
-    const cakeStatus = document.getElementById('cakeStatus');
-
-    enterBtn.addEventListener('click', () => {
-      curtain.classList.add('open');
-    });
-
-    function blowCandle() {
-      const isBlown = cakeCard.classList.toggle('blown');
-      if (isBlown) {
-        cakeStatus.textContent = '✨ اتطفت! إن شاء الله أمنيتك تتحقق السنة دي';
-        blowBtn.textContent = 'ولّعها تاني';
-      } else {
-        cakeStatus.textContent = 'اتمنى أمنية واضغط على التورتة أو الزرار';
-        blowBtn.textContent = 'اطفي الشمعة';
-      }
-    }
-
-    cakeStage.addEventListener('click', blowCandle);
-    blowBtn.addEventListener('click', blowCandle);
-
-    function toggleMsg(btn) {
-      btn.parentElement.classList.toggle('open');
-    }
   </script>
 </body>
 </html>
