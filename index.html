@@ -3,395 +3,511 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Mohamed Shalash</title>
+  <title>كل سنة وأنت طيب يا محمد شلش | 1/1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #fbf5e8;
-      --paper: #fffdf8;
-      --royal: #1d3b8b;
-      --orange: #f26419;
-      --yellow: #f6ae2d;
-      --ink: #1b2236;
-      --muted: #5b647a;
-      --shadow: 0 14px 34px rgba(27, 34, 54, 0.12);
+      --bg: #FAF6F0;
+      --paper: #FFFDF9;
+      --royal: #1E4E8C;
+      --royal-dark: #143663;
+      --orange: #D96B27;
+      --yellow: #F2B705;
+      --ink: #1F2937;
+      --muted: #5B6472;
+      --border: #E8DEC8;
+      --shadow: 0 12px 30px rgba(30, 78, 140, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(246, 174, 45, 0.18), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(29, 59, 139, 0.12), transparent 40%),
-        var(--cream);
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      font-family: 'Cairo', sans-serif;
-      line-height: 1.75;
+      line-height: 1.8;
       overflow-x: hidden;
     }
 
-    /* الستارة الافتتاحية */
-    .curtain {
+    /* شاشة فتح الهدية */
+    #curtain {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: linear-gradient(155deg, var(--royal) 0%, #12245a 62%, #0c173a 100%);
-      color: #fff;
+      background: linear-gradient(135deg, #1E4E8C 0%, #2C67B0 55%, #D96B27 100%);
+      color: #FFFDF9;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      padding: 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-
-    .curtain.open {
-      transform: translateY(-100%);
+    #curtain.hide {
       opacity: 0;
+      transform: translateY(-100%);
       pointer-events: none;
     }
-
-    .curtain-badge {
-      background: rgba(246, 174, 45, 0.18);
-      border: 1px solid rgba(246, 174, 45, 0.55);
-      color: var(--yellow);
-      padding: 6px 16px;
+    .open-btn {
+      margin-top: 24px;
+      background: var(--yellow);
+      color: #1A202C;
+      border: none;
+      padding: 14px 34px;
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .curtain h1 {
-      font-family: 'Reem Kufi', 'Cairo', sans-serif;
-      font-size: clamp(2rem, 7vw, 3.2rem);
-      margin: 0 0 12px;
-      line-height: 1.25;
-    }
-
-    .curtain p {
-      max-width: 440px;
-      margin: 0 0 28px;
-      color: rgba(255, 255, 255, 0.88);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
       font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
 
-    .btn-primary {
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 90px;
+    }
+
+    header.hero {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 44px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 44px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFF3D1;
+      color: #8A5A00;
+      border: 1px solid #F2B705;
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      color: var(--royal);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    section { margin-bottom: 52px; }
+    .section-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.7rem;
+      color: var(--royal-dark);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    /* التورتة التفاعلية */
+    .cake-box {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .flame { transition: opacity 0.35s ease; }
+    .flame.off { opacity: 0; }
+    .cake-btn {
+      margin-top: 16px;
+      background: var(--royal);
+      color: #fff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ألبوم البولارويد */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .polaroid {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #EFE7D6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .caption {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      color: var(--royal-dark);
+      text-align: center;
+      font-size: 0.98rem;
+    }
+    .upload-label {
+      display: inline-block;
+      text-align: center;
+      background: #FFF3D1;
+      color: #7A4E00;
+      border: 1px dashed var(--orange);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-label input { display: none; }
+
+    /* الكروت القابلة للقلب */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .flip-card {
+      perspective: 1000px;
+      height: 250px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s ease;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .front { background: linear-gradient(160deg, #FFFDF9, #FFF3D1); }
+    .front h3 {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.55rem;
+      color: var(--royal);
+      margin-bottom: 6px;
+    }
+    .back {
+      background: var(--royal);
+      color: #FFFDF9;
+      transform: rotateY(180deg);
+      font-size: 0.94rem;
+      overflow-y: auto;
+    }
+
+    /* الرسالة الرئيسية */
+    .letter {
+      background: #FFF9EC;
+      border: 2px solid #E2CFA8;
+      border-radius: 24px;
+      padding: 34px 26px;
+      box-shadow: var(--shadow);
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: #2A241B;
+    }
+    .letter h3 {
+      font-family: 'Cairo', sans-serif;
+      color: var(--orange);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    /* المسدجات */
+    .messages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .msg-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-right: 6px solid var(--royal);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      white-space: pre-line;
+    }
+    .msg-card.featured {
+      grid-column: 1 / -1;
+      border-right-color: var(--orange);
+      background: #FFFDF6;
+    }
+    .msg-author {
+      display: block;
+      margin-top: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      color: var(--royal);
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
       background: var(--orange);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 14px 32px;
+      padding: 13px 22px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(242, 100, 25, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: #dc540d;
-      transform: translateY(-2px);
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 28px 18px 72px;
-    }
-
-    .hero {
-      background: var(--paper);
-      border: 2px solid rgba(29, 59, 139, 0.14);
-      border-radius: 28px;
-      padding: 34px 24px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      background: linear-gradient(90deg, var(--royal), var(--orange), var(--yellow));
-    }
-
-    .hero h2 {
-      font-family: 'Reem Kufi', 'Cairo', sans-serif;
-      color: var(--royal);
-      font-size: clamp(1.75rem, 6vw, 2.5rem);
-      margin: 6px 0 10px;
-    }
-
-    .hero p {
-      margin: 0 auto;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .section-title {
-      margin: 42px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Reem Kufi', 'Cairo', sans-serif;
-      color: var(--royal);
-      font-size: 1.45rem;
-    }
-
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(29, 59, 139, 0.28), transparent);
-    }
-
-    /* التورتة التفاعلية */
-    .cake-card {
-      background: var(--paper);
-      border-radius: 26px;
-      padding: 30px 20px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(27, 34, 54, 0.08);
-    }
-
-    .cake-stage {
-      width: 190px;
-      height: 165px;
-      margin: 0 auto 18px;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .cake-layer-bottom {
-      width: 176px;
-      height: 62px;
-      background: var(--royal);
-      border-radius: 16px 16px 22px 22px;
-      position: relative;
-      box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.14);
-    }
-
-    .cake-layer-top {
-      width: 132px;
-      height: 46px;
-      background: var(--orange);
-      border-radius: 14px 14px 8px 8px;
-      position: absolute;
-      bottom: 56px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .icing {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 18px;
-      background: var(--yellow);
-      border-radius: 14px 14px 12px 12px;
-    }
-
-    .candle {
-      width: 12px;
-      height: 36px;
-      background: #fff;
-      border: 2px solid var(--royal);
-      border-radius: 6px;
-      position: absolute;
-      bottom: 98px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .flame {
-      width: 16px;
-      height: 24px;
-      background: radial-gradient(circle at 50% 70%, #fff7ae 15%, var(--yellow) 55%, var(--orange) 100%);
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      position: absolute;
-      top: -25px;
-      left: 50%;
-      transform: translateX(-50%);
-      transform-origin: bottom center;
-      animation: flicker 0.35s infinite alternate;
-      box-shadow: 0 0 18px rgba(246, 174, 45, 0.9);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .cake-card.blown .flame {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.2);
-      animation: none;
-    }
-
-    @keyframes flicker {
-      from { transform: translateX(-50%) rotate(-5deg) scale(0.96); }
-      to { transform: translateX(-50%) rotate(5deg) scale(1.06); }
-    }
-
-    .cake-status {
-      font-weight: 700;
-      color: var(--royal);
-      margin: 0 0 14px;
-      min-height: 28px;
-    }
-
-    /* ألبوم البولارويد */
-    .polaroid-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-    }
-
-    .polaroid {
-      background: #fff;
-      padding: 12px 12px 18px;
-      border-radius: 10px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(27, 34, 54, 0.08);
-      transition: transform 0.25s ease;
-    }
-
-    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
-    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
-    .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
-
-    .polaroid img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-      background: #ece6d8;
-    }
-
-    .polaroid-caption {
-      margin: 12px 4px 0;
-      font-weight: 700;
-      color: var(--ink);
-      text-align: center;
-      font-size: 0.98rem;
-    }
-
-    /* الرسائل التفاعلية */
-    .messages-list {
-      display: grid;
-      gap: 16px;
-    }
-
-    .msg-card {
-      background: var(--paper);
-      border-radius: 20px;
-      border: 1.5px solid rgba(29, 59, 139, 0.14);
-      overflow: hidden;
-      box-shadow: 0 8px 22px rgba(27, 34, 54, 0.07);
-    }
-
-    .msg-header {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--royal);
-      text-align: right;
-    }
-
-    .msg-header span.tag {
-      background: rgba(242, 100, 25, 0.12);
-      color: var(--orange);
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .msg-body {
-      display: none;
-      padding: 0 22px 20px;
-      color: var(--ink);
-      border-top: 1px dashed rgba(27, 34, 54, 0.12);
-      padding-top: 14px;
-    }
-
-    .msg-card.open .msg-body {
-      display: block;
-    }
-
-    .footer-note {
-      text-align: center;
-      margin-top: 44px;
-      color: var(--muted);
-      font-size: 0.95rem;
+      box-shadow: 0 10px 24px rgba(217, 107, 39, 0.35);
+      z-index: 50;
     }
   </style>
 </head>
 <body>
-  <!-- الستارة الافتتاحية -->
-  <div class="curtain" id="curtain">
-    <div class="curtain-badge">🎉 مفاجأة خاصة جداً</div>
-    <h1>كل سنة وإنت طيب يا محمد شلش</h1>
-    <p>فتحنا لك مساحة صغيرة مليانة ضحك، ذكريات، وكلام من القلب.</p>
-    <button class="btn-primary" id="enterBtn" type="button">افتح الاحتفال</button>
+  <div id="curtain">
+    <div class="badge">1/1 • عيد ميلاد شلش</div>
+    <h1 style="color:#FFFDF9;">مفاجأة لمحمد شلش 🎉</h1>
+    <p style="color:#FFFDF9;">جاهز تفتح الهدية وتشوف اللي مستنيك؟</p>
+    <button class="open-btn" onclick="openGift()">افتح الهدية</button>
   </div>
 
   <main class="container">
-    <section class="hero">
-      <div style="color: var(--orange); font-weight: 800; font-size: 0.95rem;">🎂 BIRTHDAY EDITION</div>
-      <h2>محمد شلش</h2>
-      <p>يوم مميز يستاهل تورتة تتطفي، صور تفكرنا بأحلى اللحظات، ورسائل من ناس بتحبك بجد.</p>
-    </section>
+    <header class="hero">
+      <div class="badge">1 يناير</div>
+      <h1>كل سنة وأنت طيب! يا أشطر أتششششش أرررررررررر في المجرة</h1>
+      <p>غمّض عينك واتمنّى حاجة نفسك تحصل السنة دي وتكوووووون حااااجة معقووولةةةة هااااااا ترى عم نمزح أتمنى شوو مابدك أخووونا شلش 😂</p>
+    </header>
 
-    <!-- التورتة التفاعلية -->
-    <h3 class="section-title">🕯️ اطفي الشمعة</h3>
-    <section class="cake-card" id="cakeCard">
-      <div class="cake-stage" id="cakeStage" title="اضغط لإطفاء الشمعة">
-        <div class="candle">
-          <div class="flame" id="flame"></div>
-        </div>
-        <div class="cake-layer-top">
-          <div class="icing"></div>
-        </div>
-        <div class="cake-layer-bottom"></div>
+    <section>
+      <div class="cake-box">
+        <h2 class="section-title">اطفي الشمعة وابدأ السنة الجديدة</h2>
+        <svg width="160" height="140" viewBox="0 0 160 140" aria-label="تورتة عيد الميلاد">
+          <rect x="25" y="75" width="110" height="45" rx="12" fill="#F2B705" />
+          <rect x="38" y="52" width="84" height="28" rx="10" fill="#1E4E8C" />
+          <rect x="74" y="24" width="12" height="30" rx="4" fill="#D96B27" />
+          <ellipse id="flame" class="flame" cx="80" cy="15" rx="7" ry="12" fill="#FF6B00" />
+        </svg>
+        <br />
+        <button class="cake-btn" onclick="toggleCandle()">اطفي / ولّع الشمعة 🕯️</button>
       </div>
-      <p class="cake-status" id="cakeStatus">اتمنى أمنية واضغط على التورتة أو الزرار</p>
-      <button class="btn-primary" id="blowBtn" type="button">اطفي الشمعة</button>
     </section>
 
-    <!-- ألبوم البولارويد -->
-    <h3 class="section-title">📸 ألبوم الذكريات</h3>
-    <section class="polaroid-grid">
-      <figure class="polaroid">
-        <img src="1002226571.jpg" alt="صورة الطربوش" />
+    <section>
+      <h2 class="section-title">ألبوم الذكريات</h2>
+      <p class="section-sub">لو الصور مش ظاهرة تلقائيًا، ارفعهم من الزرار اللي تحت كل صورة وهيتحفظوا على جهازك.</p>
+      <div class="gallery">
+        <div class="polaroid">
+          <div class="photo-frame"><img id="img-0" src="1002226571.jpg" alt="صورة الطربوش" /></div>
+          <div class="caption">عمدة ده ولا إيه...</div>
+          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(0, this)" /></label>
+        </div>
+        <div class="polaroid">
+          <div class="photo-frame"><img id="img-1" src="1002226569.jpg" alt="صورة الكورة" /></div>
+          <div class="caption">أرمي الكورة فين عاوز أكسب</div>
+          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(1, this)" /></label>
+        </div>
+        <div class="polaroid">
+          <div class="photo-frame"><img id="img-2" src="1002226588.jpg" alt="صورة الأشرينج" /></div>
+          <div class="caption">يارب نخلص الأشرينج ده أنا زهقت! كان مالها لو قعدت في البيت</div>
+          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(2, this)" /></label>
+        </div>
+        <div class="polaroid">
+          <div class="photo-frame"><img id="img-3" src="1002226630.png" alt="الصورة الأخيرة" /></div>
+          <div class="caption">اصبروا عليا بس ده أنا هصدمكم 🤌🏻</div>
+          <label class="upload-label">إضافة / تغيير الصورة<input type="file" accept="image/*" onchange="savePhoto(3, this)" /></label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">كروت بتتقلب</h2>
+      <p class="section-sub">اضغط على كل كارت وشوف كلامنا عنك</p>
+      <div class="cards-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="face front"><h3>الطاقة الإيجابية</h3><span>اضغط للقلب</span></div>
+            <div class="face back">حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="face front"><h3>الجدعنة</h3><span>اضغط للقلب</span></div>
+            <div class="face back">حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="face front"><h3>القلب الطيب</h3><span>اضغط للقلب</span></div>
+            <div class="face back">حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="face front"><h3>خفة الدم</h3><span>اضغط للقلب</span></div>
+            <div class="face back">من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="letter">
+        <h3>رسالة صغننة لليدر الأتششش أررر الشاطر جدًا</h3>
+        <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">مسدجات من القلب</h2>
+      <div class="messages-grid">
+        <article class="msg-card featured">
+          صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
+          صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
+          بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
+          بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
+          الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
+          كل الدعم والتمنيات اللذيذة 💙
+          <span class="msg-author">Shaimaa</span>
+        </article>
+
+        <article class="msg-card">
+          كل سنة وأنت طيب يا شلش
+          من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍
+          <span class="msg-author">Nourhan Kholef</span>
+        </article>
+
+        <article class="msg-card">
+          كل سنة وأنت طيب يا شلششششش
+          وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
+          اللي كمل الـ 22 بقى
+          أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
+          شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
+          وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
+          كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙
+          <span class="msg-author">Rehab Morshedy</span>
+        </article>
+
+        <article class="msg-card">
+          ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉
+          <span class="msg-author">Mohamed Elgendy</span>
+        </article>
+
+        <article class="msg-card">
+          شلشششش
+          رفيق YLP السيزون اللي فاتت
+          جروبي كان أشطر من جروبك على فكرة 😂♥️
+          كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
+          ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️
+          <span class="msg-author">Alaa Shaheen</span>
+        </article>
+
+        <article class="msg-card">
+          كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
+          أشطر ليدر كده كده 🤍
+          <span class="msg-author">Basant Elghonemy</span>
+        </article>
+
+        <article class="msg-card">
+          كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️
+          <span class="msg-author">Ahmed Meghieb</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" onclick="celebrate()">احتفل 🎊</button>
+
+  <script>
+    function openGift() {
+      document.getElementById('curtain').classList.add('hide');
+      celebrate();
+    }
+    function toggleCandle() {
+      document.getElementById('flame').classList.toggle('off');
+    }
+    function savePhoto(index, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem('shalsh_photo_' + index, reader.result);
+        document.getElementById('img-' + index).src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      for (let i = 0; i < 4; i++) {
+        const saved = localStorage.getItem('shalsh_photo_' + i);
+        if (saved) document.getElementById('img-' + i).src = saved;
+      }
+    });
+    function celebrate() {
+      const colors = ['#1E4E8C', '#D96B27', '#F2B705', '#2E7D32'];
+      for (let i = 0; i < 36; i++) {
+        const dot = document.createElement('div');
+        dot.style.cssText = `
+          position:fixed; top:-12px; left:${Math.random() * 100}vw;
+          width:10px; height:10px; border-radius:2px; z-index:1000;
+          background:${colors[i % colors.length]};
+          transition: transform 1.6s ease-out, opacity 1.6s ease-out;
+        `;
+        document.body.appendChild(dot);
+        requestAnimationFrame(() => {
+          dot.style.transform = `translateY(${window.innerHeight + 40}px) rotate(${Math.random() * 540}deg)`;
+          dot.style.opacity = '0';
+        });
+        setTimeout(() => dot.remove(), 1700);
+      }
+    }
+  </script>
+</body>
+</html>
+ <img src="1002226571.jpg" alt="صورة الطربوش" />
         <figcaption class="polaroid-caption">عمدة ده ولا إيه...</figcaption>
       </figure>
 
