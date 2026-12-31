@@ -1,1 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mohamed Shalash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf5e8;
+      --paper: #fffdf8;
+      --royal: #1d3b8b;
+      --orange: #f26419;
+      --yellow: #f6ae2d;
+      --ink: #1b2236;
+      --muted: #5b647a;
+      --shadow: 0 14px 34px rgba(27, 34, 54, 0.12);
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(246, 174, 45, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(29, 59, 139, 0.12), transparent 40%),
+        var(--cream);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* الستارة الافتتاحية */
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(155deg, var(--royal) 0%, #12245a 62%, #0c173a 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .curtain.open {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .curtain-badge {
+      background: rgba(246, 174, 45, 0.18);
+      border: 1px solid rgba(246, 174, 45, 0.55);
+      color: var(--yellow);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .curtain h1 {
+      font-family: 'Reem Kufi', 'Cairo', sans-serif;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    .curtain p {
+      max-width: 440px;
+      margin: 0 0 28px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(242, 100, 25, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #dc540d;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+
+    .hero {
+      background: var(--paper);
+      border: 2px solid rgba(29, 59, 139, 0.14);
+      border-radius: 28px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--royal), var(--orange), var(--yellow));
+    }
+
+    .hero h2 {
+      font-family: 'Reem Kufi', 'Cairo', sans-serif;
+      color: var(--royal);
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      margin: 6px 0 10px;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .section-title {
+      margin: 42px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Reem Kufi', 'Cairo', sans-serif;
+      color: var(--royal);
+      font-size: 1.45rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(29, 59, 139, 0.28), transparent);
+    }
+
+    /* التورتة التفاعلية */
+    .cake-card {
+      background: var(--paper);
+      border-radius: 26px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(27, 34, 54, 0.08);
+    }
+
+    .cake-stage {
+      width: 190px;
+      height: 165px;
+      margin: 0 auto 18px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cake-layer-bottom {
+      width: 176px;
+      height: 62px;
+      background: var(--royal);
+      border-radius: 16px 16px 22px 22px;
+      position: relative;
+      box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .cake-layer-top {
+      width: 132px;
+      height: 46px;
+      background: var(--orange);
+      border-radius: 14px 14px 8px 8px;
+      position: absolute;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: var(--yellow);
+      border-radius: 14px 14px 12px 12px;
+    }
+
+    .candle {
+      width: 12px;
+      height: 36px;
+      background: #fff;
+      border: 2px solid var(--royal);
+      border-radius: 6px;
+      position: absolute;
+      bottom: 98px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .flame {
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 70%, #fff7ae 15%, var(--yellow) 55%, var(--orange) 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      animation: flicker 0.35s infinite alternate;
+      box-shadow: 0 0 18px rgba(246, 174, 45, 0.9);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cake-card.blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) rotate(-5deg) scale(0.96); }
+      to { transform: translateX(-50%) rotate(5deg) scale(1.06); }
+    }
+
+    .cake-status {
+      font-weight: 700;
+      color: var(--royal);
+      margin: 0 0 14px;
+      min-height: 28px;
+    }
+
+    /* ألبوم البولارويد */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(27, 34, 54, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #ece6d8;
+    }
+
+    .polaroid-caption {
+      margin: 12px 4px 0;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      font-size: 0.98rem;
+    }
+
+    /* الرسائل التفاعلية */
+    .messages-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .msg-card {
+      background: var(--paper);
+      border-radius: 20px;
+      border: 1.5px solid rgba(29, 59, 139, 0.14);
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(27, 34, 54, 0.07);
+    }
+
+    .msg-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--royal);
+      text-align: right;
+    }
+
+    .msg-header span.tag {
+      background: rgba(242, 100, 25, 0.12);
+      color: var(--orange);
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .msg-body {
+      display: none;
+      padding: 0 22px 20px;
+      color: var(--ink);
+      border-top: 1px dashed rgba(27, 34, 54, 0.12);
+      padding-top: 14px;
+    }
+
+    .msg-card.open .msg-body {
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 44px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- الستارة الافتتاحية -->
+  <div class="curtain" id="curtain">
+    <div class="curtain-badge">🎉 مفاجأة خاصة جداً</div>
+    <h1>كل سنة وإنت طيب يا محمد شلش</h1>
+    <p>فتحنا لك مساحة صغيرة مليانة ضحك، ذكريات، وكلام من القلب.</p>
+    <button class="btn-primary" id="enterBtn" type="button">افتح الاحتفال</button>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div style="color: var(--orange); font-weight: 800; font-size: 0.95rem;">🎂 BIRTHDAY EDITION</div>
+      <h2>محمد شلش</h2>
+      <p>يوم مميز يستاهل تورتة تتطفي، صور تفكرنا بأحلى اللحظات، ورسائل من ناس بتحبك بجد.</p>
+    </section>
+
+    <!-- التورتة التفاعلية -->
+    <h3 class="section-title">🕯️ اطفي الشمعة</h3>
+    <section class="cake-card" id="cakeCard">
+      <div class="cake-stage" id="cakeStage" title="اضغط لإطفاء الشمعة">
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+        <div class="cake-layer-top">
+          <div class="icing"></div>
+        </div>
+        <div class="cake-layer-bottom"></div>
+      </div>
+      <p class="cake-status" id="cakeStatus">اتمنى أمنية واضغط على التورتة أو الزرار</p>
+      <button class="btn-primary" id="blowBtn" type="button">اطفي الشمعة</button>
+    </section>
+
+    <!-- ألبوم البولارويد -->
+    <h3 class="section-title">📸 ألبوم الذكريات</h3>
+    <section class="polaroid-grid">
+      <figure class="polaroid">
+        <img src="1002226571.jpg" alt="صورة الطربوش" />
+        <figcaption class="polaroid-caption">عمدة ده ولا إيه...</figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <img src="1002226569.jpg" alt="صورة الكورة" />
+        <figcaption class="polaroid-caption">أرمي الكورة فين عاوز أكسب</figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <img src="1002226588.jpg" alt="صورة الأشرينج" />
+        <figcaption class="polaroid-caption">يارب نخلص الأشرينج ده أنا زهقت! كان مالها لو قعدت في البيت</figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <img src="1002226630.png" alt="الصورة الأخيرة" />
+        <figcaption class="polaroid-caption">اصبروا عليا بس ده أنا هصدمكم 🤌🏻</figcaption>
+      </figure>
+    </section>
+
+    <!-- الرسائل -->
+    <h3 class="section-title">💌 رسائل ليك</h3>
+    <section class="messages-list">
+      <article class="msg-card open">
+        <button class="msg-header" type="button" onclick="toggleMsg(this)">
+          <span>Shaimaa</span>
+          <span class="tag">رسالة 1</span>
+        </button>
+        <div class="msg-body">
+          كل سنة وإنت طيب يا شلش، ربنا يفرح قلبك دايماً ويكتبلك الخير في كل خطوة جاية.
+        </div>
+      </article>
+
+      <article class="msg-card">
+        <button class="msg-header" type="button" onclick="toggleMsg(this)">
+          <span>Nourhan Kholef</span>
+          <span class="tag">رسالة 2</span>
+        </button>
+        <div class="msg-body">
+          Happy birthday Mohamed! دايماً منور ومجمعنا على الضحك، سنة كلها نجاحات وتحقيق أحلام.
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">صُنِع بحب لمحمد شلش 🎈</p>
+  </main>
+
+  <script>
+    const curtain = document.getElementById('curtain');
+    const enterBtn = document.getElementById('enterBtn');
+    const cakeCard = document.getElementById('cakeCard');
+    const cakeStage = document.getElementById('cakeStage');
+    const blowBtn = document.getElementById('blowBtn');
+    const cakeStatus = document.getElementById('cakeStatus');
+
+    enterBtn.addEventListener('click', () => {
+      curtain.classList.add('open');
+    });
+
+    function blowCandle() {
+      const isBlown = cakeCard.classList.toggle('blown');
+      if (isBlown) {
+        cakeStatus.textContent = '✨ اتطفت! إن شاء الله أمنيتك تتحقق السنة دي';
+        blowBtn.textContent = 'ولّعها تاني';
+      } else {
+        cakeStatus.textContent = 'اتمنى أمنية واضغط على التورتة أو الزرار';
+        blowBtn.textContent = 'اطفي الشمعة';
+      }
+    }
+
+    cakeStage.addEventListener('click', blowCandle);
+    blowBtn.addEventListener('click', blowCandle);
+
+    function toggleMsg(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
