@@ -39,10 +39,6 @@
 
     .stage { width: 100%; max-width: 660px; }
 
-    .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
-    .dot { width: 9px; height: 9px; border-radius: 999px; background: #d8ccb6; transition: width 0.25s ease, background 0.25s ease; }
-    .dot.active { width: 26px; background: var(--orange); }
-
     .screen {
       display: none;
       background: var(--card);
@@ -53,7 +49,11 @@
       text-align: center;
       box-shadow: 0 14px 32px rgba(18, 49, 89, 0.09);
     }
-    .screen.active { display: block; }
+
+    /* افتراضيًا شاشة الهدية ظاهرة */
+    #s0 { display: block; }
+    .screen:target { display: block; }
+    body:has(.screen:target) #s0 { display: none; }
 
     .gift-box { font-size: 4.5rem; line-height: 1.2; margin: 8px 0 14px; display: inline-block; }
 
@@ -61,14 +61,16 @@
     .sub { color: var(--muted); font-size: 1rem; max-width: 500px; margin: 0 auto 22px; }
 
     .btn {
+      display: inline-block;
+      text-decoration: none;
       background: var(--blue);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 12px 28px;
+      padding: 12px 26px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(30, 78, 140, 0.22);
     }
@@ -77,26 +79,43 @@
 
     .row-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 
-    .cake-wrap { background: none; border: none; cursor: pointer; margin: 6px auto 10px; display: inline-block; }
-    .flame { transform-origin: 80px 20px; transition: opacity 0.25s ease; }
-    .flame.off { opacity: 0; }
-    .wish-note { color: var(--blue); font-weight: 800; min-height: 28px; margin-bottom: 10px; }
+    /* الشمعة بدون JS */
+    #blow-check { display: none; }
+    .cake-wrap { cursor: pointer; margin: 6px auto 10px; display: inline-block; }
+    .flame { transition: opacity 0.25s ease; }
+    #blow-check:checked ~ .cake-wrap .flame { opacity: 0; }
+    .wish-note-off { display: none; color: var(--blue); font-weight: 800; margin-bottom: 10px; }
+    .wish-note-on { display: block; color: var(--blue); font-weight: 800; margin-bottom: 10px; }
+    #blow-check:checked ~ .wish-note-on { display: none; }
+    #blow-check:checked ~ .wish-note-off { display: block; }
+    .blow-label-off { display: none; }
+    #blow-check:checked ~ .row-btns .blow-label-on { display: none; }
+    #blow-check:checked ~ .row-btns .blow-label-off { display: inline; }
 
+    /* كروت الصفات */
     .trait-list { display: grid; gap: 12px; text-align: right; margin-top: 14px; }
-    .trait-item {
+    details.trait {
       background: #faf6f0;
       border: 1.5px solid var(--line);
       border-right: 5px solid var(--blue);
       border-radius: 18px;
       padding: 14px 16px;
-      cursor: pointer;
     }
-    .trait-item.open { background: var(--blue); color: #fff; border-color: var(--blue-dark); border-right-color: var(--gold); }
-    .trait-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--blue); }
-    .trait-item.open .trait-head { color: var(--gold); }
-    .trait-body { display: none; margin-top: 8px; font-size: 0.95rem; }
-    .trait-item.open .trait-body { display: block; }
+    details.trait summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.trait summary::-webkit-details-marker { display: none; }
+    details.trait[open] { background: var(--blue); color: #fff; border-color: var(--blue-dark); border-right-color: var(--gold); }
+    details.trait[open] summary { color: var(--gold); margin-bottom: 8px; }
+    details.trait p { font-size: 0.95rem; }
 
+    /* الرسالة اللي ليه */
     .personal-letter {
       background: #fff7e4;
       border: 2px solid #e2cfa8;
@@ -108,6 +127,7 @@
       margin-top: 10px;
     }
 
+    /* رسائل الناس */
     .msg-box {
       background: #fff9ee;
       border: 1.5px solid var(--line);
@@ -122,114 +142,21 @@
     .msg-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 900; color: var(--blue); }
     .counter { background: #eef4fc; color: var(--blue-dark); padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; direction: ltr; }
 
-    .all-list { display: none; gap: 12px; text-align: right; margin-top: 16px; }
-    .all-list.show { display: grid; }
+    details.all-details { margin-top: 16px; text-align: right; }
+    details.all-details summary { list-style: none; cursor: pointer; text-align: center; }
+    details.all-details summary::-webkit-details-marker { display: none; }
+    .all-list { display: grid; gap: 12px; margin-top: 14px; }
     .mini-msg { background: #faf6f0; border: 1px solid var(--line); border-right: 4px solid var(--blue); border-radius: 14px; padding: 14px; white-space: pre-line; font-size: 0.94rem; }
     .mini-msg strong { display: block; color: var(--blue); margin-bottom: 6px; }
   </style>
 </head>
 <body>
   <main class="stage">
-    <div class="dots" id="dots">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-    </div>
-
-    <section class="screen active" id="s0">
+    <!-- 0: الهدية -->
+    <section class="screen" id="s0">
       <div class="gift-box">🎁</div>
-      <h1>في حاجة مستنياك يا شلش</h1>
-      <p class="sub">يلا افتح الهدية وشوف اللي محضّرينهولك في 1/1.</p>
-      <button type="button" class="btn orange" onclick="goTo(1)">افتح الهدية</button>
-    </section>
+      <h1>في حاجة مستنيا
 
-    <section class="screen" id="s1">
-      <h1>غمّض عينك واتمنّى أمنية</h1>
-      <p class="sub">وتكوووووون حااااجة معقووولةةةة هااااااا ترى عم نمزح أتمنى شوو مابدك أخووونا شلش 😂</p>
-      <button type="button" class="cake-wrap" onclick="blow()" aria-label="تورتة">
-        <svg width="160" height="140" viewBox="0 0 160 140">
-          <rect x="24" y="80" width="112" height="44" rx="14" fill="#f2b705" />
-          <rect x="38" y="54" width="84" height="30" rx="12" fill="#1e4e8c" />
-          <rect x="74" y="26" width="12" height="30" rx="4" fill="#fffdf9" stroke="#1e4e8c" stroke-width="2" />
-          <ellipse id="flame" class="flame" cx="80" cy="15" rx="7" ry="12" fill="#ff6b00" />
-        </svg>
-      </button>
-      <div class="wish-note" id="wishNote">اضغط على الشمعة واطفيها</div>
-      <div class="row-btns">
-        <button type="button" class="btn" id="blowBtn" onclick="blow()">اطفي الشمعة 🕯️</button>
-        <button type="button" class="btn orange" onclick="goTo(2)">كمّل ←</button>
-      </div>
-    </section>
-
-    <section class="screen" id="s2">
-      <h1>شوية حاجات فيك بتعلّم</h1>
-      <p class="sub">اضغط على كل سطر عشان يفتح</p>
-      <div class="trait-list">
-        <div class="trait-item" onclick="this.classList.toggle('open')">
-          <div class="trait-head"><span>✨ الطاقة اللي بتدخل معاك</span><span>+</span></div>
-          <div class="trait-body">حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</div>
-        </div>
-        <div class="trait-item" onclick="this.classList.toggle('open')">
-          <div class="trait-head"><span>🤝 وقت الجدعنة</span><span>+</span></div>
-          <div class="trait-body">حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</div>
-        </div>
-        <div class="trait-item" onclick="this.classList.toggle('open')">
-          <div class="trait-head"><span>💙 حنية قلبك</span><span>+</span></div>
-          <div class="trait-body">حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس
-ass="row-btns">
-        <button type="button" class="btn soft" data-go="2">رجوع</button>
-        <button type="button" class="btn orange" data-go="4">شوف مسدجات الصحاب ←</button>
-      </div>
-    </section>
-
-    <!-- 4: مسدجات الناس -->
-    <section class="screen" id="s4">
-      <h1>من الناس اللي بتحبك</h1>
-      <div class="msg-box">
-        <div class="msg-meta">
-          <span id="msgWho">Shaimaa</span>
-          <span class="counter" id="msgCount">1 / 7</span>
-        </div>
-        <div id="msgBody"></div>
-      </div>
-      <div class="row-btns">
-        <button type="button" class="btn soft" id="prevBtn">اللي قبلها</button>
-        <button type="button" class="btn orange" id="nextBtn">اللي بعدها ←</button>
-        <button type="button" class="btn" id="showAllBtn">عرض الكل</button>
-      </div>
-      <div class="all-list" id="allList"></div>
-    </section>
-  </main>
-
-  <script>
-    const screens = document.querySelectorAll('.screen');
-    const dots = document.querySelectorAll('.dot');
-
-    function goTo(step) {
-      screens.forEach((s, i) => s.classList.toggle('active', i === step));
-      dots.forEach((d, i) => d.classList.toggle('active', i === step));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('[data-go]').forEach((btn) => {
-      btn.addEventListener('click', () => goTo(Number(btn.dataset.go)));
-    });
-
-    const flame = document.getElementById('flame');
-    const wishNote = document.getElementById('wishNote');
-    const blowBtn = document.getElementById('blowBtn');
-
-    function blow() {
-      const off = flame.classList.toggle('off');
-      wishNote.textContent = off ? '✨ اتطفت.. يا رب السنة دي تتحقق' : 'اضغط على الشمعة واطفيها';
-      blowBtn.textContent = off ? 'ولّعها تاني 🔥' : 'اطفي الشمعة 🕯️';
-    }
-    document.getElementById('cakeBtn').addEventListener('click', blow);
-    blowBtn.addEventListener('click', blow);
-
-    const msgs = [
       {
         who: 'Shaimaa',
         text: `صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب\nصديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق\nبجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم\nبتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن\nالأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي\nكل الدعم والتمنيات اللذيذة 💙`
