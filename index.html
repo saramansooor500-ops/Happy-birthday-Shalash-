@@ -3,306 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كل سنة وأنت طيب يا محمد شلش | 1/1</title>
+  <title>كل سنة وأنت طيب يا محمد شلش</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF6F0;
-      --paper: #FFFDF9;
-      --royal: #1E4E8C;
-      --royal-dark: #12325C;
-      --orange: #D96B27;
-      --yellow: #F2B705;
-      --ink: #1F2937;
-      --muted: #5B6472;
-      --border: #E8DEC8;
-      --shadow: 0 12px 28px rgba(30, 78, 140, 0.09);
+      --bg: #faf6f0;
+      --card: #fffdf9;
+      --blue: #1e4e8c;
+      --blue-dark: #123159;
+      --orange: #d96b27;
+      --gold: #f2b705;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #e7dcc7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       font-family: 'Cairo', sans-serif;
-      background:
-        radial-gradient(circle at 10% 8%, rgba(242, 183, 5, 0.16), transparent 34%),
-        radial-gradient(circle at 90% 14%, rgba(30, 78, 140, 0.11), transparent 36%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.8;
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      padding: 20px 14px 90px;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 16px 96px;
-    }
+    .wrap { max-width: 920px; margin: 0 auto; }
 
     .hero {
-      background: var(--paper);
-      border: 2px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 20px 32px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 36px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 8px;
-      background: linear-gradient(90deg, var(--royal), var(--orange), var(--yellow));
-    }
-    .badge {
-      display: inline-block;
-      background: #FFF3D1;
-      color: #8A5A00;
-      border: 1px solid var(--yellow);
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-size: clamp(1.65rem, 5vw, 2.7rem);
-      color: var(--royal);
-      font-weight: 900;
-      margin-bottom: 10px;
-      line-height: 1.35;
-    }
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    section { margin-bottom: 42px; }
-    .section-title {
-      font-size: 1.55rem;
-      color: var(--royal-dark);
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 20px;
-      font-size: 0.95rem;
-    }
-
-    /* التورتة التفاعلية */
-    .cake-box {
-      background: var(--paper);
-      border: 2px solid var(--border);
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-top: 8px solid var(--blue);
       border-radius: 24px;
-      padding: 28px 18px;
+      padding: 32px 20px;
       text-align: center;
-      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
     }
-    .cake-stage {
+
+    .pill {
       display: inline-block;
-      cursor: pointer;
-      margin: 8px 0;
+      background: #fff1c7;
+      color: #7c5200;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
-    .flame {
-      transform-origin: 80px 22px;
-      animation: flicker 0.35s ease-in-out infinite alternate;
-      transition: opacity 0.3s ease;
+
+    h1 { color: var(--blue); font-size: clamp(1.5rem, 5vw, 2.5rem); font-weight: 900; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto; }
+
+    .section-head {
+      text-align: center;
+      color: var(--blue-dark);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 34px 0 14px;
     }
+
+    .cake-card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(18, 49, 89, 0.08);
+    }
+
+    .cake-btn-area { background: none; border: none; cursor: pointer; display: inline-block; margin: 8px 0; }
+    .flame { transform-origin: 80px 20px; animation: glow 0.4s ease-in-out infinite alternate; }
     .flame.off { opacity: 0; animation: none; }
-    @keyframes flicker {
-      from { transform: rotate(-4deg) scale(0.95); }
-      to { transform: rotate(4deg) scale(1.06); }
-    }
-    .cake-status {
-      font-weight: 700;
-      color: var(--royal);
-      margin: 6px 0 14px;
-      min-height: 26px;
-    }
+    @keyframes glow { from { transform: scale(0.95); } to { transform: scale(1.08); } }
+
+    .cake-msg { color: var(--blue); font-weight: 700; margin: 8px 0 14px; min-height: 26px; }
+
     .btn {
-      background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+      background: var(--blue);
       color: #fff;
       border: none;
-      padding: 12px 28px;
       border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
+      padding: 11px 26px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(30, 78, 140, 0.22);
     }
-    .btn:active { transform: scale(0.97); }
 
-    /* الكروت التفاعلية (بتشتغل بسلاسة على الموبايل) */
-    .cards-grid {
+    .traits {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
     }
-    .trait-card {
-      background: linear-gradient(160deg, #FFFDF9 0%, #FFF2D0 100%);
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-    .trait-card .icon { font-size: 1.9rem; margin-bottom: 4px; }
-    .trait-card h3 {
-      font-family: 'Aref Ruqaa', serif;
-      font-size: 1.55rem;
-      color: var(--royal);
-      margin-bottom: 6px;
-    }
-    .trait-card .hint {
-      font-size: 0.85rem;
-      color: var(--orange);
-      font-weight: 700;
-    }
-    .trait-card .content {
-      display: none;
-      margin-top: 10px;
-      font-size: 0.94rem;
-      line-height: 1.7;
-    }
-    .trait-card.active {
-      background: linear-gradient(155deg, var(--royal), var(--royal-dark));
-      color: #FFFDF9;
-      border-color: var(--royal-dark);
-    }
-    .trait-card.active h3 { color: var(--yellow); }
-    .trait-card.active .hint { display: none; }
-    .trait-card.active .content { display: block; }
 
-    /* الرسالة الرئيسية */
+    details.trait {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(18, 49, 89, 0.06);
+    }
+
+    details.trait summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 1.08rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.trait summary::-webkit-details-marker { display: none; }
+    details.trait[open] { background: var(--blue); color: #fff; border-color: var(--blue-dark); }
+    details.trait[open] summary { color: var(--gold); margin-bottom: 10px; }
+    details.trait p { font-size: 0.94rem; }
+
     .letter {
-      background: linear-gradient(180deg, #FFFBF0 0%, #FFF3D8 100%);
-      border: 2px solid #E2CFA8;
-      border-radius: 24px;
-      padding: 30px 22px;
-      box-shadow: var(--shadow);
+      background: #fff7e4;
+      border: 2px solid #e2cfa8;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
       font-family: 'Amiri', serif;
       font-size: 1.28rem;
-      color: #2A241B;
-      text-align: center;
-    }
-    .letter h3 {
-      font-family: 'Cairo', sans-serif;
-      color: var(--orange);
-      font-size: 1.32rem;
-      margin-bottom: 10px;
+      margin-top: 28px;
     }
 
-    /* المسدجات */
-    .messages-grid {
+    .letter h2 { font-family: 'Cairo', sans-serif; color: var(--orange); font-size: 1.25rem; margin-bottom: 8px; }
+
+    .msgs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 16px;
-    }
-    .msg-card {
-      background: var(--paper);
-      border: 1.5px solid var(--border);
-      border-right: 6px solid var(--royal);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      white-space: pre-line;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .msg-card.featured {
-      grid-column: 1 / -1;
-      border-right-color: var(--orange);
-      background: linear-gradient(135deg, #FFFDF7, #FFF5E0);
-    }
-    .msg-author {
-      display: block;
-      margin-top: 12px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-weight: 800;
-      color: var(--royal);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
     }
 
-    .fab {
+    .msg {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-right: 6px solid var(--blue);
+      border-radius: 18px;
+      padding: 18px;
+      white-space: pre-line;
+      box-shadow: 0 6px 18px rgba(18, 49, 89, 0.06);
+    }
+
+    .msg.top { grid-column: 1 / -1; border-right-color: var(--orange); background: #fff9ee; }
+    .who { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 900; color: var(--blue); }
+
+    .party-btn {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: linear-gradient(135deg, var(--orange), #B95315);
+      bottom: 18px;
+      left: 18px;
+      background: var(--orange);
       color: #fff;
       border: none;
       border-radius: 999px;
       padding: 12px 22px;
-      font-family: 'Cairo', sans-serif;
+      font-family: inherit;
       font-weight: 800;
-      font-size: 0.98rem;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(217, 107, 39, 0.4);
+      box-shadow: 0 10px 22px rgba(217, 107, 39, 0.35);
       z-index: 50;
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <main class="wrap">
     <header class="hero">
-      <div class="badge">1 يناير • عيد ميلاد شلش</div>
+      <div class="pill">1 يناير • عيد ميلاد شلش</div>
       <h1>كل سنة وأنت طيب! يا أشطر أتششششش أرررررررررر في المجرة</h1>
       <p>غمّض عينك واتمنّى حاجة نفسك تحصل السنة دي وتكوووووون حااااجة معقووولةةةة هااااااا ترى عم نمزح أتمنى شوو مابدك أخووونا شلش 😂</p>
     </header>
 
-    <section>
-      <div class="cake-box">
-        <h2 class="section-title">اطفي الشمعة وابدأ السنة الجديدة</h2>
-        <div class="cake-stage" id="cakeStage">
-          <svg width="170" height="150" viewBox="0 0 160 145" aria-label="تورتة عيد الميلاد">
-            <ellipse cx="80" cy="132" rx="64" ry="9" fill="rgba(30,78,140,0.12)" />
-            <rect x="24" y="82" width="112" height="44" rx="14" fill="#F2B705" />
-            <path d="M24 94 Q40 106 56 94 T88 94 T120 94 T136 94 L136 88 Q136 82 128 82 L32 82 Q24 82 24 88 Z" fill="#FFFDF9" opacity="0.88" />
-            <rect x="38" y="54" width="84" height="30" rx="12" fill="#1E4E8C" />
-            <path d="M38 64 Q52 74 66 64 T94 64 T122 64 L122 59 Q122 54 114 54 L46 54 Q38 54 38 59 Z" fill="#D96B27" />
-            <rect x="74" y="25" width="12" height="31" rx="4" fill="#FFFDF9" stroke="#1E4E8C" stroke-width="2" />
-            <ellipse id="flame" class="flame" cx="80" cy="14" rx="7" ry="12" fill="#FF6B00" />
-          </svg>
-        </div>
-        <p class="cake-status" id="cakeStatus">اتمنى أمنية واضغط على التورتة أو الزرار</p>
-        <button class="btn" id="cakeBtn" type="button">اطفي الشمعة 🕯️</button>
-      </div>
+    <section class="cake-card">
+      <h2 class="section-head" style="margin-top:0;">اطفي الشمعة وابدأ السنة الجديدة</h2>
+      <button type="button" class="cake-btn-area" id="cakeSvgBtn" aria-label="تورتة عيد الميلاد">
+        <svg width="160" height="140" viewBox="0 0 160 140">
+          <rect x="24" y="80" width="112" height="44" rx="14" fill="#f2b705" />
+          <rect x="38" y="54" width="84" height="30" rx="12" fill="#1e4e8c" />
+          <rect x="74" y="26" width="12" height="30" rx="4" fill="#fffdf9" stroke="#1e4e8c" stroke-width="2" />
+          <ellipse id="flame" class="flame" cx="80" cy="15" rx="7" ry="12" fill="#ff6b00" />
+        </svg>
+      </button>
+      <p class="cake-msg" id="cakeMsg">اتمنى أمنية واضغط على التورتة أو الزرار</p>
+      <button type="button" class="btn" id="toggleCandleBtn">اطفي الشمعة 🕯️</button>
     </section>
 
-    <section>
-      <h2 class="section-title">كلامنا عنك</h2>
-      <p class="section-sub">اضغط على أي كارت عشان يظهر الكلام</p>
-      <div class="cards-grid">
-        <div class="trait-card" onclick="this.classList.toggle('active')">
-          <div class="icon">✨</div>
-          <h3>الطاقة الإيجابية</h3>
-          <div class="hint">اضغط هنا 👇</div>
-          <div class="content">حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</div>
-        </div>
+    <h2 class="section-head">كلامنا عنك</h2>
+    <section class="traits">
+      <details class="trait">
+        <summary><span>✨ الطاقة الإيجابية</span><span>+</span></summary>
+        <p>حد طاقته بتكون حاضرة في أي مكان بيكون موجود فيه، بحماسة وفركة وروحه اللذيذة في وسط الناس كلها اللي موجودة... ومع بداية سنة جديدة بنتمنالك تفضل طاقتك موجودة وتزيد أكتر وأكثر لأنك تستحق.</p>
+      </details>
+      <details class="trait">
+        <summary><span>🤝 الجدعنة</span><span>+</span></summary>
+        <p>حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</p>
+      </details>
+      <details class="trait">
+        <summary><span>💙 القلب الطيب</span><span>+</span></summary>
+        <p>حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</p>
+      </details>
+      <details class="trait">
+        <summary><span>😂 خفة الدم</span><span>+</span></summary>
+        <p>من أكتر الناس اللذيذة اللي اتعاملنا معاها، وطريقة أسلوبك وهزارك لذيذة مع أي حد، وطريقتك وإنت بتنادي شبه طارق مية علشان شرقت بتضحكنا والله... غير إن عندك طاقة لذيذة كده بتدخل بيها أي مكان وشخصية لذيذة أوي.</p>
+      </details>
+    </section>
 
-        <div class="trait-card" onclick="this.classList.toggle('active')">
-          <div class="icon">🤝</div>
-          <h3>الجدعنة</h3>
-          <div class="hint">اضغط هنا 👇</div>
-          <div class="content">حقيقي من أكتر الناس الجدعة، إنك في وسط ما إنت كنت جاي تعبان كنت واقف في الباص بتشوف كل حد تعبان طول الطريق مريحتش وتفضل واقف لحد ما يخف مع إن لو حد تاني مش هيعمل كده... وكل مرة حقيقي بتبقى كده، الدكتور بتاعتنا بقى.</div>
-        </div>
+    <section class="letter">
+      <h2>رسالة صغننة لليدر الأتششش أررر الشاطر جدًا</h2>
+      <p>كل سنة وإنت طيب يا شلش، ويا رب السنة الجديدة تكون مليانة نجاحات، خطوات ثابتة، وراحة بال. وجودك بيفرق في أي مكان بتدخله، ودايمًا بنفتخر بشطارتك وروحك الجميلة.</p>
+    </section>
 
-        <div class="trait-card" onclick="this.classList.toggle('active')">
-          <div class="icon">💙</div>
-          <h3>القلب الطيب</h3>
-          <div class="hint">اضغط هنا 👇</div>
-          <div class="content">حد دايمًا قلبه طيب وبيحاول على قد ما يقدر يساعد أي حد محتاج أي حاجة سواء في الشغل أو في السفاريات اللي كان بيطلع عينك فيه مع الجثث اللي بتكون معانا في الباص، وإنك حد حقيقي مقدّر وسبورتر جدًا وبيراعي كل اللي حواليه... بس متجيش على نفسك.</div>
+    <h2 class="section-head">مسدجات من القلب</h2>
+    <section class="msgs">
+      <article class="msg top">صاااااااااااحبي التوووووووب صاااااااااااحبي التوووووووب
+صديقي الاتش ار اللي مكسر الدنيا، هابي بيرث داااي يا صديقي... وعقبال المليووووووووووووون وأنت حد شاطر جدًا وناجح ومحقق كل اللي بتتمناه لأنك حقيقي تستحق
+بجد من الناس اللي بعزها في المكان، حد طيب أوي وشاطر ومجتهد جدًا... ومن الناس المحترمة اللي مبسوطة إن التيم عرفني عليهم
+بتمنالك سنة جديدة سعيدة عليك وأفضل مليوووون مرة من السنة اللي فاتت وتكسر الدنيا بشطارتك ونشوفك في أفضل وأفضل الأماكن
+الأتش أر في أيدييييي أمينة معاك يا صااااااااااااحبي
+كل الدعم والتمنيات اللذيذة 💙<span class="who">Shaimaa</span></article>
+
+      <article class="msg">كل سنة وأنت طيب يا شلش
+من أشطر الناس اللي تعاملت معاهم حقيقي يارب دايما من نجاح لنجاح وتحقق كل اللي نفسك فيه ويفضل وجودك دايما مؤثر🤍🤍<span class="who">Nourhan Kholef</span></article>
+
+      <article class="msg">كل سنة وأنت طيب يا شلششششش
+وعقبال المليون سنة وأنت بخير وفي وسط الناس اللي بيحبوك
+اللي كمل الـ 22 بقى
+أشطر حد بيتخرج بجد من أشطر الناس اللي اتعاملت معاها
+شكرًا على مراحل الإنقاذ لحياتي الكتير يعني مش عارفة أقول إيه بجد كل مرة وكل سفرية كده
+وبعدين عادي إيه يعني كل سفرية أتعب عادي مش كده ولا إيه
+كل سنة وأنت طيب وعقبال المليون وأنت أشطر حد 💙💙<span class="who">Rehab Morshedy</span></article>
+
+      <article class="msg">ابني الدكتور كل سنة وأنت طيب ياض وعقبال 💯 سنة وأنت في صحة وسلامة وتحقق كل اللي بتتمناه يا رب ❤️🎂😍🎉<span class="who">Mohamed Elgendy</span></article>
+
+      <article class="msg">شلشششش
+رفيق YLP السيزون اللي فاتت
+جروبي كان أشطر من جروبك على فكرة 😂♥️
+كل سنة وأنت طيب يا عم وبخير دايمًا وإن شاء الله سنة سعيدة عليك وتحقق فيها كل اللي نفسك فيه والخير ليك
+ومش هبطل أعمل بروفات معاك يا شلششش إنت بالذات 🌚♥️♥️♥️♥️<span class="who">Alaa Shaheen</span></article>
+
+      <article class="msg">كل سنة وأنت طيب وبخير دايمًا يا شلش وتفضل دايمًا أشطر حد
+أشطر ليدر كده كده 🤍<span class="who">Basant Elghonemy</span></article>
+
+      <article class="msg">كل سنة وأنت طيب يا صاحبي وعقبال سنين كتير وأنت محقق كل اللي نفسك فيه ودايمًا مجتهد في كل حاجة بتكون فيها ❤️<span class="who">Ahmed Meghieb</span></article>
+    </section>
+  </main>
+
+  <button type="button" class="party-btn" id="partyBtn">احتفل 🎊</button>
+
+  <script>
+    const flame = document.getElementById('flame');
+    const cakeMsg = document.getElementById('cakeMsg');
+    const toggleBtn = document.getElementById('toggleCandleBtn');
+
+    function launchConfetti() {
+      const palette = ['#1e4e8c', '#d96b27', '#f2b705', '#2e7d32'];
+      for (let i = 0; i < 32; i++) {
+        const piece = document.createElement('span');
+        piece.style.cssText = `position:fixed;top:-10px;left:${Math.random() * 100}vw;width:9px;height:9px;border-radius:2px;background:${palette[i % palette.length]};z-index:999;pointer-events:none;transition:transform 1.4s linear,opacity 1.4s linear;`;
+        document.body.appendChild(piece);
+        requestAnimationFrame(() => {
+          piece.style.transform = `translateY(${window.innerHeight + 30}px) rotate(${Math.random() * 480}deg)`;
+          piece.style.opacity = '0';
+        });
+        setTimeout(() => piece.remove(), 1450);
+      }
+    }
+
+    function toggleCandle() {
+      const off = flame.classList.toggle('off');
+      cakeMsg.textContent = off ? '✨ اتطفت! إن شاء الله أمنيتك تتحقق السنة دي' : 'اتمنى أمنية واضغط على التورتة أو الزرار';
+      toggleBtn.textContent = off ? 'ولّع الشمعة 🔥' : 'اطفي الشمعة 🕯️';
+      if (off) launchConfetti();
+    }
+
+    document.getElementById('cakeSvgBtn').addEventListener('click', toggleCandle);
+    toggleBtn.addEventListener('click', toggleCandle);
+    document.getElementById('partyBtn').addEventListener('click', launchConfetti);
+  </script>
+</body>
+</html>
+فسك.</div>
         </div>
 
         <div class="trait-card" onclick="this.classList.toggle('active')">
